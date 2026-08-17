@@ -1,0 +1,632 @@
+{
+  "1": {
+    "question": "What is RRC Reconfiguration?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "2": {
+    "question": "How does RRC connection establishment work?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "3": {
+    "question": "What happens when T304 expires?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "4": {
+    "question": "Explain RRC connection release procedure",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "5": {
+    "question": "What is RRC_CONNECTED state?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "6": {
+    "question": "How does RRC_IDLE to RRC_CONNECTED transition work?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "7": {
+    "question": "What is conditional handover in NR?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "8": {
+    "question": "What triggers RRC re-establishment?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "9": {
+    "question": "How does T310 timer work in RRC?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "10": {
+    "question": "What is the purpose of RRCRelease message?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "11": {
+    "question": "Explain DAPS handover in 5G NR",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "12": {
+    "question": "What is RRC_INACTIVE state?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "13": {
+    "question": "How does SCell addition work via RRC?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "14": {
+    "question": "What information does RRCReconfiguration contain?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "15": {
+    "question": "When is RRCReconfigurationReject sent?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "16": {
+    "question": "What is the purpose of T300 timer?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "17": {
+    "question": "How does RRC connection resume work?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "18": {
+    "question": "What is conditional PSCell change?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "19": {
+    "question": "Explain mobility from NR to E-UTRA",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "20": {
+    "question": "What is RRC reconfiguration for SPS?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "21": {
+    "question": "What is the RRC reconfiguration procedure for measurement configuration?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "22": {
+    "question": "How does RRC handle radio bearer establishment?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "23": {
+    "question": "What is the purpose of RRCReconfigurationComplete message?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "24": {
+    "question": "How does RRC handle security key update?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "25": {
+    "question": "What is the RRC connection re-establishment procedure?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "26": {
+    "question": "What causes RRC connection failure?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "27": {
+    "question": "How does RRC handle MAC configuration?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "28": {
+    "question": "What is the purpose of RRCReconfigurationReject?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "29": {
+    "question": "How does RRC handle PHY layer reconfiguration?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "30": {
+    "question": "What is the RRC state machine in NR?",
+    "category": "rrc",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "31": {
+    "question": "What are O-RAN alarm codes?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "32": {
+    "question": "How to read PM counters in O-RAN?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "33": {
+    "question": "What is the O-RAN architecture?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "34": {
+    "question": "Explain O-RAN near-RT RIC",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "35": {
+    "question": "What are O-RAN KPIs for network performance?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "36": {
+    "question": "How does O-RAN xApps work?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "37": {
+    "question": "What is the O-RAN fronthaul interface?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "38": {
+    "question": "Explain O-RAN WG specifications",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "39": {
+    "question": "What are O-RAN performance metrics?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "40": {
+    "question": "How to detect anomalies in O-RAN logs?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "41": {
+    "question": "What is the O-RAN non-RT RIC?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "42": {
+    "question": "Explain O-RAN E2 interface",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "43": {
+    "question": "What is O-RAN SMO?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "44": {
+    "question": "How does O-RAN A1 interface work?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "45": {
+    "question": "What are O-RAN alarm correlations?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "46": {
+    "question": "What is the O-RAN open fronthaul specification?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "47": {
+    "question": "How does O-RAN handle network slicing?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "48": {
+    "question": "What is the O-RAN acceleration abstraction layer?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "49": {
+    "question": "Explain O-RAN O1 interface",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "50": {
+    "question": "What is the O-RAN O2 interface?",
+    "category": "oran",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "51": {
+    "question": "How to optimize handover parameters?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "52": {
+    "question": "What is the best RACH configuration?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "53": {
+    "question": "How to improve throughput in 5G NR?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "54": {
+    "question": "What parameters affect network capacity?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "55": {
+    "question": "How to reduce handover failure rate?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "56": {
+    "question": "What is load balancing in RAN?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "57": {
+    "question": "How to optimize PRACH configuration?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "58": {
+    "question": "What is the optimal SSB periodicity?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "59": {
+    "question": "How to tune T304 timer for handover?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "60": {
+    "question": "What is mobility optimization in NR?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "61": {
+    "question": "How to optimize PUSCH power control?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "62": {
+    "question": "What is coverage optimization in 5G?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "63": {
+    "question": "How to improve RACH success rate?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "64": {
+    "question": "What parameters control beam management?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "65": {
+    "question": "How to optimize DRX parameters?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "66": {
+    "question": "How to optimize MIMO configuration?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "67": {
+    "question": "What is carrier aggregation optimization?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "68": {
+    "question": "How to optimize scheduling algorithms?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "69": {
+    "question": "What is interference management in NR?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "70": {
+    "question": "How to optimize energy efficiency in RAN?",
+    "category": "optimization",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "71": {
+    "question": "What is 5G NR?",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "72": {
+    "question": "Explain the difference between NSA and SA",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "73": {
+    "question": "What is EN-DC?",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "74": {
+    "question": "What is a gNodeB?",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "75": {
+    "question": "Explain the 3GPP release schedule",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "76": {
+    "question": "What is massive MIMO?",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "77": {
+    "question": "What is network slicing?",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "78": {
+    "question": "Explain 5G QoS framework",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "79": {
+    "question": "What is the PDCP layer?",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "80": {
+    "question": "What is the RLC layer?",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "81": {
+    "question": "Explain MAC layer in 5G NR",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "82": {
+    "question": "What is beamforming?",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "83": {
+    "question": "What is carrier aggregation?",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "84": {
+    "question": "Explain the 5G core network architecture",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "85": {
+    "question": "What is service-based architecture?",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "86": {
+    "question": "What is the difference between FR1 and FR2?",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "87": {
+    "question": "Explain 5G NR protocol stack",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "88": {
+    "question": "What is the purpose of SDAP layer?",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "89": {
+    "question": "What is dual connectivity in 5G?",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  },
+  "90": {
+    "question": "Explain 5G NR numerology",
+    "category": "general",
+    "options": {},
+    "answer": "",
+    "explanation": ""
+  }
+}

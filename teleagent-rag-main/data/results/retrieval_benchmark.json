@@ -1,0 +1,612 @@
+{
+  "summary": {
+    "n": 60,
+    "k": 5,
+    "MRR": 0.7708,
+    "top1_accuracy": 0.7167,
+    "topk_accuracy": 0.85,
+    "recall_at_k": 1.8667
+  },
+  "results": [
+    {
+      "gold_doc": "ts_138423_rel17",
+      "gold_section": "9.2.2.73",
+      "question": "Question: What is the value '0' in the Cell Coverage State M field?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138211_rel17",
+      "gold_section": "7.4.1.6.3",
+      "question": "Question: What is the mapping of the RIM-RS to physical resources?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138423_rel17",
+      "gold_section": "9.2.3.45",
+      "question": "Question: What is the purpose of the Fast MCG Recovery via SRB3 from SN to MN procedure?",
+      "rank": 2,
+      "rr": 0.5,
+      "hit_top1": false,
+      "hit_topk": true,
+      "recall_k": 1
+    },
+    {
+      "gold_doc": "ts_138321_rel17",
+      "gold_section": "5.30",
+      "question": "Question: What happens during the FR2 UL gap configured by ul-GapFR2-Config?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "16.12.5.1",
+      "question": "Question: What are the NR V2X PC5 unicast link establishment procedures used for?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 3
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "5.8.6.2",
+      "question": "Question: What is the selection and reselection of synchronisation reference in NR sidelink?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "38.213",
+      "question": "Question: What is the servingCellMO measObjectId of the MeasObjectNR in MeasConfig associated to the serving cell?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 1
+    },
+    {
+      "gold_doc": "ts_138212_rel17",
+      "gold_section": "6.3.2.4.1.4",
+      "question": "Question: What is the number of coded modulation symbols per layer for CG-UCI transmission on PUSCH with UL-SCH?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 3
+    },
+    {
+      "gold_doc": "ts_138214_rel17",
+      "gold_section": "8.1.4",
+      "question": "Question: What is the purpose of the sl-Thres-RSRP-List higher layer parameter?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138211_rel17",
+      "gold_section": "6.3.2.6.5",
+      "question": "Question: What is the mapping to resource elements (\u0015, \r)\u000f,\u0004 not reserved for other purposes?",
+      "rank": 3,
+      "rr": 0.3333333333333333,
+      "hit_top1": false,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "5.9.2.2",
+      "question": "Question: What should a UE do upon receiving a notification that the MCCH information has changed due to MCCH informatio",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 3
+    },
+    {
+      "gold_doc": "ts_138413_rel17",
+      "gold_section": "8.18.1.2",
+      "question": "Question: What is the purpose of the Shared NG-U Unicast TNL Information IE in the MBS Distribution Setup Request Transf",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 1
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "38.214",
+      "question": "Question: What is the purpose of the sl-MinNumCandidateSlotsPeriodic field?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 3
+    },
+    {
+      "gold_doc": "ts_138321_rel17",
+      "gold_section": "5.14",
+      "question": "Question: What happens during an activated measurement gap?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138413_rel17",
+      "gold_section": "38.300",
+      "question": "Question: What does the Emergency Fallback Indicator IE indicate?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 1
+    },
+    {
+      "gold_doc": "ts_138413_rel17",
+      "gold_section": "8.6.2.2",
+      "question": "Question: What is the purpose of the RAN Paging Priority IE in the DOWNLINK NAS TRANSPORT message?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "16.12.5.5",
+      "question": "Question: What is the in-coverage U2N Remote UE allowed to acquire over Uu interface?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138413_rel17",
+      "gold_section": "9.3.1.27",
+      "question": "Question: What is the purpose of the 'Integrity Protection Indication' IE?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138321_rel17",
+      "gold_section": "5.28.3",
+      "question": "Question: What is the Sidelink process associated with?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138321_rel17",
+      "gold_section": "5.13",
+      "question": "Question: What happens if a MAC entity receives a MAC PDU with an unknown, unforeseen, or erroneous protocol data?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 3
+    },
+    {
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "5.3.1",
+      "question": "Question: What is the maximum number of code words supported for PUSCH transmission?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 1
+    },
+    {
+      "gold_doc": "ts_138213_rel17",
+      "gold_section": "16.5.2.2",
+      "question": "Question: What happens if a UE does not multiplex HARQ-ACK information in the PUSCH transmission?",
+      "rank": 0,
+      "rr": 0.0,
+      "hit_top1": false,
+      "hit_topk": false,
+      "recall_k": 0
+    },
+    {
+      "gold_doc": "ts_138321_rel17",
+      "gold_section": "38.331",
+      "question": "Question: What is the length of the field that indicates the power headroom levels?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 5
+    },
+    {
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "16.3.4.3",
+      "question": "Question: What is the purpose of the Initial Context Setup Request message?",
+      "rank": 0,
+      "rr": 0.0,
+      "hit_top1": false,
+      "hit_topk": false,
+      "recall_k": 0
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "8.1",
+      "question": "Question: What is the transfer syntax for RRC PDUs?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138423_rel17",
+      "gold_section": "9.1.4.4",
+      "question": "Question: What is the purpose of the IAB TRANSPORT MIGRATION MODIFICATION REQUEST message?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138413_rel17",
+      "gold_section": "9.0",
+      "question": "Question: What is the purpose of subclause 9.0?",
+      "rank": 3,
+      "rr": 0.3333333333333333,
+      "hit_top1": false,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "9.2.3.2.1",
+      "question": "Question: What is the purpose of the RRM configuration?",
+      "rank": 0,
+      "rr": 0.0,
+      "hit_top1": false,
+      "hit_topk": false,
+      "recall_k": 0
+    },
+    {
+      "gold_doc": "ts_138213_rel17",
+      "gold_section": "10.2",
+      "question": "Question: What is the purpose of the new data indicator field in the DCI format?",
+      "rank": 0,
+      "rr": 0.0,
+      "hit_top1": false,
+      "hit_topk": false,
+      "recall_k": 0
+    },
+    {
+      "gold_doc": "ts_138423_rel17",
+      "gold_section": "8.4.2.4",
+      "question": "Question: What happens if the NG-RAN node1 receives neither NG-RAN NODE CONFIGURATION UPDATE ACKNOWLEDGE message nor NG-",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138213_rel17",
+      "gold_section": "8.2",
+      "question": "Question: What is the window length in number of slots for Type1-PDCCH CSS set?",
+      "rank": 2,
+      "rr": 0.5,
+      "hit_top1": false,
+      "hit_topk": true,
+      "recall_k": 1
+    },
+    {
+      "gold_doc": "ts_138214_rel17",
+      "gold_section": "8.1.3.1",
+      "question": "Question: What is the MCS table determined as?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 3
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "38.214",
+      "question": "Question: What is the size of contiguous partial sensing window in logical slot units when UE performs periodic-based an",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 4
+    },
+    {
+      "gold_doc": "ts_138323_rel17",
+      "gold_section": "4.2.2",
+      "question": "Question: What is the purpose of the PDCP entity?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 3
+    },
+    {
+      "gold_doc": "ts_138323_rel17",
+      "gold_section": "5.7.5",
+      "question": "Question: What is the purpose of the header decompression for the PDCP SDU?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "5.8.2",
+      "question": "Question: What are the conditions for NR sidelink communication operation?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "38.213",
+      "question": "Question: What is the purpose of the field 'MCG-Only' in the MAC-CellGroupConfig?",
+      "rank": 3,
+      "rr": 0.3333333333333333,
+      "hit_top1": false,
+      "hit_topk": true,
+      "recall_k": 1
+    },
+    {
+      "gold_doc": "ts_138321_rel17",
+      "gold_section": "6.1.3.24",
+      "question": "Question: What does the octet containing TCI state IDi,2 indicate?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138214_rel17",
+      "gold_section": "6.1.2.2.3",
+      "question": "Question: What is the resource allocation in frequency domain for DCI 0_0 and DCI 0_1?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138212_rel17",
+      "gold_section": "6.3.1.4.3",
+      "question": "Question: What is the input bit sequence to rate matching in the Polar code UCI with different priority indexes?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 3
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "5.3.5.15.3",
+      "question": "Question: What shall the L2 U2N Relay UE do if no SRAP entity has been established?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "5.8.10.5.1",
+      "question": "Question: What is the sl-MeasResults within the MeasurementReportSidelink message set to for the sl-MeasId that triggere",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "16.1.2",
+      "question": "Question: What are the LCP restrictions in MAC?",
+      "rank": 2,
+      "rr": 0.5,
+      "hit_top1": false,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138413_rel17",
+      "gold_section": "9.3.3.27",
+      "question": "Question: What is the maximum number of S-NSSAI in Configured NSSAI?",
+      "rank": 0,
+      "rr": 0.0,
+      "hit_top1": false,
+      "hit_topk": false,
+      "recall_k": 0
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "5.8.10.4.2",
+      "question": "Question: What is the purpose of the hysteresis parameter for this event?",
+      "rank": 0,
+      "rr": 0.0,
+      "hit_top1": false,
+      "hit_topk": false,
+      "recall_k": 0
+    },
+    {
+      "gold_doc": "ts_138321_rel17",
+      "gold_section": "5.18.28",
+      "question": "Question: What is the purpose of the MAC CE?",
+      "rank": 0,
+      "rr": 0.0,
+      "hit_top1": false,
+      "hit_topk": false,
+      "recall_k": 0
+    },
+    {
+      "gold_doc": "ts_138321_rel17",
+      "gold_section": "38.473",
+      "question": "Question: What is the purpose of the IAB-MT Resource set IDij field?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 4
+    },
+    {
+      "gold_doc": "ts_138214_rel17",
+      "gold_section": "6.2.3.1",
+      "question": "Question: What happens if the higher layer parameter timeDensity is not configured?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "38.213",
+      "question": "Question: What is the purpose of the sl-StartRB-Subchannel field?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "33.501",
+      "question": "Question: What happens when the UE is in NR-DC and the network provides an SCG with an sk-Counter?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 1
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "5.8.13.2",
+      "question": "Question: What does the UE do if it is configured with sl-RxPool for NR sidelink discovery reception included in RRCReco",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 3
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "38.321",
+      "question": "Question: What happens if the sl-DiscTxPoolSelected for NR sidelink discovery transmission on the concerned frequency is",
+      "rank": 4,
+      "rr": 0.25,
+      "hit_top1": false,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "5.5.2.6",
+      "question": "Question: What does the UE do when it receives a reportConfigToRemoveList?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138214_rel17",
+      "gold_section": "9.1",
+      "question": "Question: What is the value of dl-PRS-ResourceBandwidth?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "5.3.10.5",
+      "question": "Question: What is the purpose of the'measResultLastServCell' field in the'measResult' message?",
+      "rank": 0,
+      "rr": 0.0,
+      "hit_top1": false,
+      "hit_topk": false,
+      "recall_k": 0
+    },
+    {
+      "gold_doc": "ts_138211_rel17",
+      "gold_section": "7.4.1.7.3",
+      "question": "Question: What are the conditions for the UE to transmit a PRS response?",
+      "rank": 0,
+      "rr": 0.0,
+      "hit_top1": false,
+      "hit_topk": false,
+      "recall_k": 0
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "5.9.1.2",
+      "question": "Question: What is the purpose of the MCCH message in MCCH transmission window?",
+      "rank": 2,
+      "rr": 0.5,
+      "hit_top1": false,
+      "hit_topk": true,
+      "recall_k": 2
+    },
+    {
+      "gold_doc": "ts_138423_rel17",
+      "gold_section": "38.300",
+      "question": "Question: What happens if the CSI-RS Transmission Indication IE is contained in the XN SETUP REQUEST message?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 3
+    },
+    {
+      "gold_doc": "ts_138331v170100p",
+      "gold_section": "0.002",
+      "question": "Question: What is the purpose of the sl-PreconfigFreqInfoList field?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 3
+    },
+    {
+      "gold_doc": "ts_138300v170000p",
+      "gold_section": "16.10.3",
+      "question": "Question: What is the difference between the downlink Layer 2 architecture for multicast session and broadcast session?",
+      "rank": 1,
+      "rr": 1.0,
+      "hit_top1": true,
+      "hit_topk": true,
+      "recall_k": 2
+    }
+  ]
+}

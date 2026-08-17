@@ -1,0 +1,386 @@
+[
+  {
+    "alarm_id": "HO_FAIL_001",
+    "alarm_type": "Handover Failure",
+    "severity": "critical",
+    "category": "mobility",
+    "symptoms": "Xn handover failure rate exceeds 5%; UEs drop during inter-gNB mobility; RRCReconfigurationComplete not received within T304 window",
+    "probable_causes": [
+      "T304 timer expiry before random access on target cell completes",
+      "Target cell congestion or resource unavailable",
+      "RF coverage gap between source and target cell",
+      "Incorrect mobilityControlInfo in RRCReconfiguration"
+    ],
+    "related_spec": "TS 38.331 Section 5.5.1 (Handover)",
+    "troubleshooting": "1. Check T304 timer value (default 50-200ms) — increase if coverage is poor. 2. Verify target cell PRACH configuration and capacity. 3. Inspect RRCReconfiguration message for correct targetCellIndex. 4. Check Xn interface connectivity between source and target gNB. 5. Monitor RSRP/RSRQ of target cell during handover attempts.",
+    "kpis": ["Handover Success Rate < 95%", "T304 expiry count > threshold", "RRCConnectionReestablishment rate elevated"]
+  },
+  {
+    "alarm_id": "RRC_FAIL_002",
+    "alarm_type": "RRC Connection Establishment Failure",
+    "severity": "critical",
+    "category": "rrc",
+    "symptoms": "RRCSetupRequest sent but no RRCSetup received; T300 timer expires repeatedly; UE stuck in RRC_IDLE unable to transition to RRC_CONNECTED",
+    "probable_causes": [
+      "T300 timer expiry before RRCSetup response from gNB",
+      "PRACH preamble transmission failure (contention or power issue)",
+      "gNB admission control rejecting connection requests",
+      "MSG3 (RRCSetupRequest) HARQ failure"
+    ],
+    "related_spec": "TS 38.331 Section 5.3.2 (RRC Connection Establishment)",
+    "troubleshooting": "1. Check T300 timer value (default 1000ms). 2. Verify PRACH configuration and preamble power ramping. 3. Check gNB admission control policy and cell capacity. 4. Inspect MSG1/MSG2/MSG3 exchange in L1 logs. 5. Monitor PRACH success rate KPI.",
+    "kpis": ["RRC Setup Success Rate < 98%", "T300 expiry count", "PRACH success rate < 90%"]
+  },
+  {
+    "alarm_id": "RACH_CONG_003",
+    "alarm_type": "PRACH Congestion",
+    "severity": "major",
+    "category": "phy",
+    "symptoms": "Random access preamble collisions increasing; PRACH success rate below 90%; MSG1 retransmissions elevated; preamble power ramping reaching max",
+    "probable_causes": [
+      "Insufficient preamble sequences for current load",
+      "Contention-based preamble pool too small",
+      "PRACH resource allocation inadequate for traffic profile",
+      "PUSCH congestion affecting MSG3 transmission"
+    ],
+    "related_spec": "TS 38.211 Section 5.2 (PRACH), TS 38.321 Section 5.1 (Random Access Procedure)",
+    "troubleshooting": "1. Increase number of contention-based preambles. 2. Adjust PRACH configuration index for more frequent occasions. 3. Enable supplementary PRACH occasions. 4. Monitor preamble power ramping step size. 5. Check PUSCH capacity for MSG3.",
+    "kpis": ["PRACH success rate < 90%", "Preamble collision rate > 5%", "MSG1 retransmission count > 3"]
+  },
+  {
+    "alarm_id": "BEAM_FAIL_004",
+    "alarm_type": "Beam Failure",
+    "severity": "major",
+    "category": "phy",
+    "symptoms": "UE reports beam failure event; BFR (Beam Failure Recovery) procedure triggered frequently; RSRP on serving beam below threshold; SSB beam quality degraded",
+    "probable_causes": [
+      "Beam failure instance counter threshold exceeded (Qout)",
+      "UE at cell edge with weak serving beam coverage",
+      "Obstruction or rotation causing beam misalignment",
+      "SSB beam sweeping configuration suboptimal"
+    ],
+    "related_spec": "TS 38.213 Section 6 (Beam Failure Detection and Recovery)",
+    "troubleshooting": "1. Check beamFailureDetectionTimer and BFI threshold configuration. 2. Verify SSB beam pattern and coverage. 3. Inspect CSI-RS beam measurement reports. 4. Adjust beam management parameters (TCI states). 5. Consider cell coverage optimization or additional SSB beams.",
+    "kpis": ["BFR trigger rate > threshold", "Serving beam RSRP < -110dBm", "Beam failure recovery success rate"]
+  },
+  {
+    "alarm_id": "SINR_DEG_005",
+    "alarm_type": "SINR Degradation",
+    "severity": "major",
+    "category": "phy",
+    "symptoms": "Average UE SINR dropped below 0dB; MCS index downgraded to low values; throughput degradation observed; BLER on PDSCH exceeds 10%",
+    "probable_causes": [
+      "Interference from neighboring cell (co-channel or adjacent channel)",
+      "Atmospheric ducting causing long-range interference",
+      "Antenna tilt or azimuth misconfiguration",
+      "Hardware degradation (PA, filter, antenna)"
+    ],
+    "related_spec": "TS 38.214 Section 5.2.2 (Modulation and TBS), TS 38.300 Section 6.6 (Interference Management)",
+    "troubleshooting": "1. Check interference level on affected PRB. 2. Verify antenna tilt and azimuth from recent changes. 3. Review CQI reports from affected UEs. 4. Check for atmospheric ducting events (seasonal). 5. Inspect hardware alarms on affected sector.",
+    "kpis": ["Average SINR < 0dB", "PDSCH BLER > 10%", "MCS index < 5 average", "Throughput degradation > 30%"]
+  },
+  {
+    "alarm_id": "XN_FAIL_006",
+    "alarm_type": "Xn Interface Failure",
+    "severity": "critical",
+    "category": "transport",
+    "symptoms": "XnAP messages not reaching peer gNB; handover preparation failures; Xn setup/reconfiguration timeout; SCTP association down on Xn",
+    "probable_causes": [
+      "Transport network connectivity issue (IP routing, VLAN)",
+      "SCTP association failure (heartbeat timeout)",
+      "Xn interface not configured or misconfigured",
+      "Firewall or security policy blocking XnAP traffic"
+    ],
+    "related_spec": "TS 38.423 Section 8 (XnAP Procedures), TS 38.300 Section 4.6 (Xn Interface)",
+    "troubleshooting": "1. Verify IP connectivity between gNBs (ping test). 2. Check SCTP association status and heartbeat configuration. 3. Review Xn interface configuration (IP addresses, port, DSCP). 4. Inspect firewall rules for XnAP (SCTP port 36422). 5. Check transport network VLAN/routing.",
+    "kpis": ["Xn handover preparation failure rate > 5%", "SCTP association down", "XnAP timeout count"]
+  },
+  {
+    "alarm_id": "NGAP_FAIL_007",
+    "alarm_type": "NGAP Signaling Failure",
+    "severity": "critical",
+    "category": "transport",
+    "symptoms": "UE context setup failures on NG interface; PDU session establishment failures; NGAP RESET messages observed; AMF communication timeout",
+    "probable_causes": [
+      "AMF overload or unresponsive",
+      "NG-C transport network issue",
+      "NGAP timer expiry (e.g., TNG-RELOC)",
+      "AMF configuration mismatch with gNB"
+    ],
+    "related_spec": "TS 38.413 Section 8 (NGAP Procedures), TS 38.401 Section 6 (NG Interface)",
+    "troubleshooting": "1. Check AMF health and load. 2. Verify NG-C SCTP association status. 3. Review NGAP error indications and cause values. 4. Check NG transport network connectivity. 5. Verify AMF-gNB configuration (PLMN, slices).",
+    "kpis": ["UE context setup failure rate > 2%", "PDU session establishment failure", "NGAP RESET count"]
+  },
+  {
+    "alarm_id": "DRX_MIS_008",
+    "alarm_type": "DRX Misconfiguration",
+    "severity": "minor",
+    "category": "rrc",
+    "symptoms": "UE battery drain higher than expected; latency spikes on always-on applications; paging reception failures; DRX cycle misaligned with traffic pattern",
+    "probable_causes": [
+      "DRX inactivity timer too long",
+      "Short DRX cycle disabled when traffic is bursty",
+      "DRX cycle misaligned with paging cycle",
+      "On-duration timer too short for traffic profile"
+    ],
+    "related_spec": "TS 38.331 Section 5.7.4 (DRX Configuration), TS 38.300 Section 5.7.3 (RRC_INACTIVE DRX)",
+    "troubleshooting": "1. Review DRX configuration (drx-onDurationTimer, drx-inactivityTimer). 2. Enable short DRX cycle for bursty traffic. 3. Align DRX cycle with paging cycle (T = min DRX cycle). 4. Adjust on-duration based on expected downlink traffic. 5. Monitor UE battery consumption reports.",
+    "kpis": ["UE battery drain rate", "Paging reception failure rate", "Average access latency for always-on apps"]
+  },
+  {
+    "alarm_id": "RLC_RETR_009",
+    "alarm_type": "RLC Retransmission Storm",
+    "severity": "major",
+    "category": "protocol",
+    "symptoms": "RLC AM retransmission count exceeding threshold; PDCP discard timer firing frequently; RLC buffer buildup; throughput degradation due to retransmissions",
+    "probable_causes": [
+      "Poor radio link quality (high BLER)",
+      "RLC polling and retransmission timer misconfigured",
+      "HARQ failure cascading to RLC retransmissions",
+      "Large RLC SDU size causing segmentation issues"
+    ],
+    "related_spec": "TS 38.322 Section 5.4 (RLC AM Procedures), TS 38.323 Section 5.7 (PDCP Discard)",
+    "troubleshooting": "1. Check underlying L1/L2 BLER and HARQ performance. 2. Verify RLC pollPDU and pollRetransmit timers. 3. Adjust maxRetxThreshold (default 16, may need reduction for faster recovery). 4. Check PDCP discardTimer configuration. 5. Monitor RLC buffer occupancy.",
+    "kpis": ["RLC retransmission rate > 10%", "PDCP discard count", "RLC buffer occupancy > threshold"]
+  },
+  {
+    "alarm_id": "SCELL_FAIL_010",
+    "alarm_type": "SCell Addition Failure",
+    "severity": "minor",
+    "category": "ca",
+    "symptoms": "Carrier aggregation SCell addition failures; SCell activation failures; CA throughput below expected; UEs not aggregating secondary carriers",
+    "probable_causes": [
+      "SCell frequency not configured on gNB",
+      "UE capability mismatch (bands, CA combinations)",
+      "SCell RSRP below activation threshold",
+      "Inter-band CA configuration error"
+    ],
+    "related_spec": "TS 38.331 Section 5.3.5.10 (SCell Addition/Modification), TS 38.300 Section 7.3 (Carrier Aggregation)",
+    "troubleshooting": "1. Verify SCell frequency and band configuration on gNB. 2. Check UE capability for requested CA combination. 3. Monitor SCell RSRP against activation threshold. 4. Review RRCReconfiguration for correct SCell config. 5. Verify cross-carrier scheduling setup.",
+    "kpis": ["SCell addition success rate < 90%", "CA utilization rate < expected", "SCell activation failure count"]
+  },
+  {
+    "alarm_id": "PDCP_DROP_011",
+    "alarm_type": "PDCP SDU Discard",
+    "severity": "major",
+    "category": "protocol",
+    "symptoms": "High PDCP SDU discard rate; packet loss on user plane; VoIP quality degradation; latency-sensitive application failures",
+    "probable_causes": [
+      "PDCP discard timer too short for current RTT",
+      "RLC retransmission delay exceeding discard timer",
+      "Handover causing PDCP SDU loss during reconstruction",
+      "Congestion on transport or radio link"
+    ],
+    "related_spec": "TS 38.323 Section 5.7 (PDCP Discard), TS 38.300 Section 4.5 (PDCP Entity)",
+    "troubleshooting": "1. Check discardTimer configuration per DRB. 2. Verify RLC retransmission performance (see RLC alarm). 3. Review handover configuration for data forwarding. 4. Monitor transport network congestion. 5. Adjust discard timer based on QoS requirements.",
+    "kpis": ["PDCP SDU discard rate > 1%", "Packet loss rate", "VoIP MOS degradation"]
+  },
+  {
+    "alarm_id": "CONGEST_012",
+    "alarm_type": "Cell Congestion",
+    "severity": "major",
+    "category": "capacity",
+    "symptoms": "PRB utilization above 80% on peak hours; admission control rejecting new UEs; load balancing not triggering; UE throughput degradation during peak",
+    "probable_causes": [
+      "Insufficient cell capacity for traffic demand",
+      "Load balancing thresholds misconfigured",
+      "Inter-frequency handover not enabled for offloading",
+      "Slicing configuration not distributing traffic"
+    ],
+    "related_spec": "TS 38.300 Section 6.5 (Load Balancing), TS 38.413 Section 8.9 (Resource Status Reporting)",
+    "troubleshooting": "1. Check PRB utilization and cell capacity. 2. Verify load balancing thresholds and target cell list. 3. Enable inter-frequency handover for offloading. 4. Review network slice configuration. 5. Consider cell splitting or carrier addition.",
+    "kpis": ["PRB utilization > 80%", "Admission control rejection rate > 10%", "Average UE throughput degradation"]
+  },
+  {
+    "alarm_id": "SEC_FAIL_013",
+    "alarm_type": "Security Context Failure",
+    "severity": "critical",
+    "category": "security",
+    "symptoms": "Security mode command failures; integrity protection failures after masterKeyUpdate; UE unable to decrypt PDCP PDUs; handover with security context mismatch",
+    "probable_causes": [
+      "Key derivation mismatch between gNB and UE",
+      "nextHopChainingCount value incorrect during handover",
+      "Security algorithm configuration mismatch",
+      "MasterKeyUpdate procedure not completed"
+    ],
+    "related_spec": "TS 38.331 Section 5.10 (Security), TS 33.501 (3GPP Security Architecture)",
+    "troubleshooting": "1. Verify nextHopChainingCount value in handover command. 2. Check security algorithm configuration (integrity/ciphering). 3. Review masterKeyUpdate procedure logs. 4. Verify key hierarchy (KgNB -> KRRC-int -> KUP-int). 5. Check for security capability mismatch between gNB and AMF.",
+    "kpis": ["Security mode command failure rate", "Integrity protection failure count", "Handover security context mismatch"]
+  },
+  {
+    "alarm_id": "SL_FAIL_014",
+    "alarm_type": "Sidelink Communication Failure",
+    "severity": "minor",
+    "category": "sidelink",
+    "symptoms": "Sidelink communication failures between UEs; V2X message loss; sidelink RRC connection setup failures; PC5 interface quality degraded",
+    "probable_causes": [
+      "Sidelink resource allocation mode misconfigured",
+      "UE proximity not detected for sidelink discovery",
+      "Sidelink radio bearer configuration error",
+      "Pool configuration inadequate for sidelink traffic"
+    ],
+    "related_spec": "TS 38.331 Section 6 (Sidelink), TS 38.300 Section 16.2 (NR Sidelink)",
+    "troubleshooting": "1. Check sidelink resource allocation mode (Mode 1 scheduled vs Mode 2 autonomous). 2. Verify sidelink BWP and pool configuration. 3. Review sidelink discovery parameters. 4. Monitor PC5 link quality (PSFCH/PSSCH). 5. Check sidelink RRC connection setup procedure.",
+    "kpis": ["Sidelink communication success rate", "V2X message delivery ratio", "Sidelink RRC setup failure rate"]
+  },
+  {
+    "alarm_id": "ENDC_FAIL_015",
+    "alarm_type": "EN-DC Handover Failure",
+    "severity": "major",
+    "category": "dc",
+    "symptoms": "E-UTRA-NR Dual Connectivity setup failures; SCG addition failures; SCG failure indication from UE; throughput degradation on EN-DC UEs",
+    "probable_causes": [
+      "SCG (Secondary Cell Group) addition procedure failed",
+      "T304 expiry during SCG mobility",
+      "MN (Master Node) and SN (Secondary Node) coordination issue",
+      "UE capability not supporting requested EN-DC combination"
+    ],
+    "related_spec": "TS 38.331 Section 5.5.5 (Conditional Handover for EN-DC), TS 38.300 Section 7.2 (Multi-RAT Dual Connectivity)",
+    "troubleshooting": "1. Check SCG addition request/response logs. 2. Verify T304 timer for SCG mobility. 3. Review MN-SN coordination (X2 interface). 4. Check UE EN-DC capability and band combinations. 5. Monitor SCG failure indication cause values.",
+    "kpis": ["SCG addition success rate < 90%", "SCG failure indication count", "EN-DC throughput < expected"]
+  },
+  {
+    "alarm_id": "SLEEP_016",
+    "alarm_type": "Cell Downtime (Sleep Cell)",
+    "severity": "critical",
+    "category": "availability",
+    "symptoms": "Cell not broadcasting SSB; UEs in coverage area cannot camp; OAM reports cell out of service; no RACH attempts received by cell",
+    "probable_causes": [
+      "gNB hardware failure (baseband, RF, antenna)",
+      "Power supply or environmental issue (temperature)",
+      "Software crash or OAM misconfiguration",
+      "Transport network failure (backhaul down)"
+    ],
+    "related_spec": "TS 38.300 Section 5.2 (Cell States), TS 38.401 Section 6 (NG-RAN Operations)",
+    "troubleshooting": "1. Check gNB hardware alarms and status. 2. Verify power and environmental conditions. 3. Review gNB software logs for crashes. 4. Check backhaul transport connectivity. 5. Initiate cell restart or escalate to field operations.",
+    "kpis": ["Cell availability < 99.9%", "No RACH attempts", "SSB not detected by neighbor cells"]
+  },
+  {
+    "alarm_id": "SLICE_FAIL_017",
+    "alarm_type": "Network Slice Configuration Error",
+    "severity": "major",
+    "category": "slicing",
+    "symptoms": "UEs not attaching to correct network slice; slice-isolated resources not allocated; slice-specific QoS not met; AMF rejecting slice requests",
+    "probable_causes": [
+      "S-NSSAI configuration mismatch between UE, gNB, and AMF",
+      "Slice resource allocation not configured on gNB",
+      "Slice isolation policy misconfigured",
+      "UE subscription does not include requested slice"
+    ],
+    "related_spec": "TS 38.300 Section 5.14 (Network Slicing), TS 38.413 Section 8.2 (Slice Management)",
+    "troubleshooting": "1. Verify S-NSSAI configuration on UE, gNB, and AMF. 2. Check slice resource allocation (PRB reservation). 3. Review slice isolation policy. 4. Validate UE subscription for requested slices. 5. Monitor slice-specific KPIs per slice.",
+    "kpis": ["Slice attachment success rate", "Slice-specific QoS violation count", "Slice resource utilization"]
+  },
+  {
+    "alarm_id": "SYNCH_FAIL_018",
+    "alarm_type": "Synchronization Error",
+    "severity": "major",
+    "category": "sync",
+    "symptoms": "Time alignment errors on PUSCH; TA (Timing Advance) command failures; UE out of sync; NACK on PUCCH for TA updates",
+    "probable_causes": [
+      "UE at cell edge with high propagation delay variation",
+      "gNB synchronization source (GPS/PTP) degraded",
+      "Large Doppler shift from high-speed UE",
+      "TAC (Timing Advance Command) not applied by UE"
+    ],
+    "related_spec": "TS 38.213 Section 4.2 (Timing Advance), TS 38.211 Section 5.3 (OFDM Baseband Signal)",
+    "troubleshooting": "1. Check gNB synchronization source (GPS/PTP/IEEE 1588). 2. Verify TA command delivery and UE response. 3. Review UE speed and Doppler shift. 4. Check timeAlignmentTimer configuration. 5. Monitor PUSCH DMRS quality for timing alignment estimation.",
+    "kpis": ["Time alignment error > 1us", "TA update failure rate", "PUSCH DMRS quality"]
+  },
+  {
+    "alarm_id": "QOS_FAIL_019",
+    "alarm_type": "QoS Flow Violation",
+    "severity": "major",
+    "category": "qos",
+    "symptoms": "5QI-based QoS not met for specific flows; GBR flows experiencing packet delay beyond PDB; non-GBR flows starving; QFI to DRB mapping errors",
+    "probable_causes": [
+      "5QI to DRB mapping misconfigured",
+      "Insufficient radio resources for GBR flow guarantee",
+      "PDCP/RLC buffer management not prioritizing GBR",
+      "Reflective QoS not functioning"
+    ],
+    "related_spec": "TS 38.300 Section 5.8 (QoS Framework), TS 38.413 Section 8.2.5 (QoS Flow Setup)",
+    "troubleshooting": "1. Verify 5QI to DRB mapping table on gNB. 2. Check resource reservation for GBR flows. 3. Review PDCP/RLC prioritization configuration per DRB. 4. Monitor packet delay budget compliance per 5QI. 5. Check reflective QoS (RQ) indicator handling.",
+    "kpis": ["PDB violation rate per 5QI", "GBR flow guarantee failure", "QFI mapping error count"]
+  },
+  {
+    "alarm_id": "CHO_FAIL_020",
+    "alarm_type": "Conditional Handover Failure",
+    "severity": "major",
+    "category": "mobility",
+    "symptoms": "Conditional handover (CHO) execution failures; CHO trigger conditions not met; UE falls back to legacy handover; CHO cancel messages frequent",
+    "probable_causes": [
+      "CHO execution condition (event A3/A5) threshold too strict",
+      "CHO configuration timed out before condition met",
+      "Multiple CHO candidate cells causing confusion",
+      "CHO and DAPS handover interaction issue"
+    ],
+    "related_spec": "TS 38.331 Section 5.5.5 (Conditional Handover), TS 38.300 Section 5.5.5 (CHO)",
+    "troubleshooting": "1. Review CHO execution condition (event type and threshold). 2. Check CHO configuration timer (T304 for CHO). 3. Verify candidate cell list and priority. 4. Monitor CHO trigger frequency vs. legacy handover. 5. Check DAPS-CHO interaction if both enabled.",
+    "kpis": ["CHO execution success rate", "CHO configuration timeout count", "CHO cancel rate"]
+  },
+  {
+    "alarm_id": "CPU_CONT_021",
+    "alarm_type": "CU CPU Contention",
+    "severity": "major",
+    "category": "platform",
+    "symptoms": "PDCP worker thread runtime spikes significantly above baseline; DL/UL packet processing delays; HARQ NACK rate elevated due to late PDCP processing; throughput degradation observed",
+    "probable_causes": [
+      "External process competing for CPU resources on PDCP worker core",
+      "Insufficient CPU cores allocated to CU PDCP processing",
+      "Thread scheduling priority misconfiguration",
+      "Containerized vDU resource limits too restrictive"
+    ],
+    "related_spec": "TS 38.323 Section 4.4 (PDCP Procedures), TS 38.300 Section 6.2 (CU-DU split)",
+    "troubleshooting": "1. Check CPU utilization per core using top/htop. 2. Verify pdcp_worker_0 thread CPU affinity (taskset). 3. Identify external processes on the same core. 4. Adjust CPU resource allocation for vDU container. 5. Review O-RAN CU-DU split option compatibility.",
+    "kpis": ["pdcp_worker_0_total_runtime > 3x baseline", "Dl_harq_loss_rate > 10%", "BHTX_Out_outliers elevated", "MCS degradation due to late scheduling"]
+  },
+  {
+    "alarm_id": "SCHED_CONT_022",
+    "alarm_type": "Scheduler Thread Contention",
+    "severity": "critical",
+    "category": "platform",
+    "symptoms": "TxCtrl_DU scheduler thread runtime spikes; DL scheduling delays; PRB allocation failures; PDSCH transmission gaps; MCS index drops due to stale CSI",
+    "probable_causes": [
+      "External process running on scheduler thread CPU core (while-loop stress)",
+      "MAC scheduler thread CPU affinity misconfigured",
+      "Real-time priority not set for TxCtrl_DU thread",
+      "Interrupt coalescing on scheduler core causing latency"
+    ],
+    "related_spec": "TS 38.321 Section 5.1 (MAC Scheduling), TS 38.300 Section 6.3 (MAC Layer)",
+    "troubleshooting": "1. Check TxCtrl_DU1_C0 thread runtime vs baseline. 2. Verify CPU affinity of scheduler thread. 3. Remove any external stress processes. 4. Set real-time scheduling priority (SCHED_FIFO). 5. Verify interrupt routing away from scheduler core.",
+    "kpis": ["TxCtrl_DU1_C0_total_runtime > 3x baseline", "Dl_fapi_mcs_Average < 7", "Dl_fapi_prb_Average abnormal", "DL_harq_max_cons_loss > 10"]
+  },
+  {
+    "alarm_id": "THREAD_MIS_023",
+    "alarm_type": "Thread Misconfiguration",
+    "severity": "major",
+    "category": "platform",
+    "symptoms": "Multiple RAN threads showing runtime anomalies simultaneously; CPU contention across L1, L2, and PTP threads; ptp4l synchronization degraded; timing violations in fronthaul processing",
+    "probable_causes": [
+      "Thread affinity set to incorrect CPU core using taskset",
+      "L1 processing threads sharing core with L2 threads",
+      "PTP thread not pinned to isolated core",
+      "NUMA node misconfiguration for RAN workload"
+    ],
+    "related_spec": "TS 38.401 Section 6 (NG-RAN Architecture), O-RAN WG6 O-Cloud Architecture",
+    "troubleshooting": "1. Audit thread affinity for all RAN threads (taskset -p). 2. Verify L1 threads on isolated cores. 3. Check PTP thread (ptp4l) on dedicated core. 4. Review NUMA node binding for vDU. 5. Consult O-RAN WG4 fronthaul timing requirements.",
+    "kpis": ["Multiple thread runtime > 2x baseline", "ptp4l_total_runtime spike", "fh_rx_bbdev runtime anomaly", "PHC synchronization offset > threshold"]
+  },
+  {
+    "alarm_id": "FH_CONT_024",
+    "alarm_type": "Fronthaul Network Contention",
+    "severity": "critical",
+    "category": "network",
+    "symptoms": "Fronthaul link congestion; eCPRI packet delays; L1 fh_rx_bbdev thread runtime spikes; RX BBDEV buffer overflows; PRACH detection failures; UL CRC loss rate elevated",
+    "probable_causes": [
+      "External interference on fronthaul network (USRP on same frequency)",
+      "Switch buffer congestion on FH port",
+      "eCPRI bandwidth insufficient for current traffic load",
+      "Network interface misconfiguration (MTU, DSCP)"
+    ],
+    "related_spec": "TS 38.211 Section 5.2 (PRACH), O-RAN WG4 CUS Plane Specification",
+    "troubleshooting": "1. Check switch port statistics for FH interface (in_octet/out_octet). 2. Monitor eCPRI packet latency and jitter. 3. Verify FH bandwidth allocation. 4. Check for external RF interference on operating frequency. 5. Inspect MTU and DSCP settings on FH interface.",
+    "kpis": ["fh_rx_bbdev-21_total_runtime spike", "UL_CRC_LOSS_RATE > 10%", "Sinr_min < 0dB", "in_octet_total on FH port elevated", "PRACH detection failures"]
+  }
+]

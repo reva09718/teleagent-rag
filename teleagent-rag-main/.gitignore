@@ -1,0 +1,33 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.env
+*.gguf
+*.bin
+data/models/*
+# keep the fine-tuned LoRA adapter + trained NN Router in the repo (reproducibility)
+!data/models/lora_adapter/
+!data/models/nn_router.pt
+data/faiss_indexes/*.index
+# keep the prebuilt production index so the system runs without a rebuild
+!data/faiss_indexes/main.index
+data/3gpp_docs/*.pdf
+.ipynb_checkpoints/
+.DS_Store
+*.log
+
+# training + backups
+training/outputs/
+*.bak
+*.bak2
+*.bak3
+*.bak4
+data/faiss_indexes/chunks.json
+data/results/_debug.txt
+data/faiss_indexes/*_meta.json.bak*
+data/results/archive/

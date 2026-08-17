@@ -1,0 +1,22 @@
+[
+  {
+    "text": "5.3.5 RRC Reconfiguration is the procedure to modify an RRC connection. The purpose is to establish, modify, or release radio bearers. It can also reconfigure MAC and PHY parameters.",
+    "start_char": 142,
+    "length": 182
+  },
+  {
+    "text": "6.2 Random Access Procedure is for initial access and RRC connection establishment. The UE selects a SS/PBCH block, selects a RA preamble, transmits on PRACH.",
+    "start_char": 118,
+    "length": 158
+  },
+  {
+    "text": "7.3 Handover hands over the UE from a source gNB to a target gNB. The source gNB sends an RRCReconfiguration message with mobility control information.",
+    "start_char": 111,
+    "length": 151
+  },
+  {
+    "text": "8.3 Beam Failure Recovery is to recover from beam failure. The UE initiates a Random Access procedure on the selected beam.",
+    "start_char": 0,
+    "length": 123
+  }
+]

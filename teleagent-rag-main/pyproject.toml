@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "teleagent-rag"
+version = "0.2.0"
+description = "Multi-agent RAG assistant for telecom RAN intelligence (Samsung EnnovateX 2026, Problem 10)"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+authors = [
+    { name = "Revanth Reddy N" },
+    { name = "Tharun Kumar T" },
+]
+
+[project.scripts]
+teleagent-rag = "teleagent_rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+teleagent_rag = ["../../configs/*.yaml"]

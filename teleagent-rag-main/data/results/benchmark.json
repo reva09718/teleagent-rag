@@ -1,0 +1,63 @@
+{
+  "summary": {
+    "total": 5,
+    "successful": 5,
+    "avg_latency": 82.98311638832092,
+    "faithfulness_rate": 1.0,
+    "avg_faith_score": 0.9259249117682853,
+    "success_rate": 1.0
+  },
+  "by_category": {
+    "rrc": {
+      "count": 5,
+      "avg_faith": 0.9259249117682853
+    }
+  },
+  "results": [
+    {
+      "question": "What is RRC Reconfiguration?",
+      "category": "rrc",
+      "answer": "RRC Reconfiguration is a procedure used to modify an RRC connection. It can be used to establish/modify/release radio bearers, to perform reconfiguration of MAC/PHY parameters, to add/modify/release S",
+      "faithful": true,
+      "faith_score": 0.8787878787878788,
+      "latency": 53.27332854270935,
+      "sources": 3
+    },
+    {
+      "question": "How does RRC connection establishment work?",
+      "category": "rrc",
+      "answer": "5G New Radio (NR) RRC connection establishment is initiated by the User Equipment (UE) and involves the following steps:\n\n1. The UE sends an RRCSetupRequest message to the gNB.\n2. The gNB responds wit",
+      "faithful": true,
+      "faith_score": 0.9036144578313253,
+      "latency": 124.25665283203125,
+      "sources": 3
+    },
+    {
+      "question": "What happens when T304 expires?",
+      "category": "rrc",
+      "answer": "5.3.11.7, T304 is started when the UE receives an RRCReconfiguration message including mobilityControlInfo. The timer is stopped when the UE successfully completes the random access procedure on the t",
+      "faithful": true,
+      "faith_score": 0.9583333333333334,
+      "latency": 34.83972215652466,
+      "sources": 3
+    },
+    {
+      "question": "Explain RRC connection release procedure",
+      "category": "rrc",
+      "answer": "5G New Radio (NR) Release 15 specification, the RRC connection release procedure is initiated by the network to release the RRC connection including all radio bearers and all radio resources. The netw",
+      "faithful": true,
+      "faith_score": 0.9444444444444444,
+      "latency": 134.61763763427734,
+      "sources": 3
+    },
+    {
+      "question": "What is RRC_CONNECTED state?",
+      "category": "rrc",
+      "answer": "5.3.11.7 in 3GPP TS 36.331 specifies the actions upon going to RRC_IDLE as specified in 5.3.11.7. The RRCRelease message may include redirectedCarrierInfo and the UE shall, upon reception of the RRCRe",
+      "faithful": true,
+      "faith_score": 0.9444444444444444,
+      "latency": 67.92824077606201,
+      "sources": 3
+    }
+  ]
+}

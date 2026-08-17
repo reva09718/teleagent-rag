@@ -1,0 +1,46 @@
+# Core ML
+torch>=2.1.0                  # CUDA build recommended (tested on torch 2.6.0+cu124)
+transformers>=4.40.0
+accelerate
+sentence-transformers>=2.7.0
+faiss-cpu>=1.7.4
+tqdm
+numpy>=1.24.0
+einops
+
+# 4-bit quantization for the generation LLM on consumer GPUs.
+# NOTE: bitsandbytes >=0.46 imports a torch inductor symbol that is absent in
+# torch 2.6, breaking the import. Pin to a torch-2.6-compatible release.
+bitsandbytes==0.45.3
+
+# LoRA fine-tuning (optional; see training/lora_finetune.py + docs/finetuning.md)
+peft>=0.11.0
+
+# Config
+pyyaml>=6.0
+
+# PDF Ingestion
+pymupdf>=1.24.0
+pdfplumber>=0.10.0
+
+# Dataset download (TeleQnA zip uses AES encryption)
+pyzipper>=0.3.0
+
+# UI
+gradio>=4.30.0
+
+# API
+fastapi>=0.111.0
+uvicorn
+
+# Evaluation / data
+datasets>=2.20.0
+pandas>=2.0.0
+# ragas>=0.2.0   # optional, for advanced RAGAS metrics
+
+# Memory (optional) — needs Visual C++ Build Tools on Windows
+# chromadb>=0.5.0
+
+# Agent framework — replaced by a custom state machine (greenlet/langgraph
+# build failed on Windows); kept here for reference only.
+# langgraph>=0.2.0

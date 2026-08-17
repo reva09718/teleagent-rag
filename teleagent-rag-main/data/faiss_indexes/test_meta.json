@@ -1,0 +1,17 @@
+[
+  {
+    "text": "5.3.5 RRC Reconfiguration modifies an RRC connection to establish or release radio bearers and reconfigure MAC/PHY parameters. T304 expiry causes the UE to go to RRC_IDLE.",
+    "start_char": 131,
+    "length": 171
+  },
+  {
+    "text": "Random Access Procedure is for initial access and RRC connection establishment. The UE selects a preamble and transmits on PRACH.",
+    "start_char": 89,
+    "length": 129
+  },
+  {
+    "text": "Handover moves the UE from source gNB to target gNB via RRCReconfiguration message. Beam Failure Recovery initiates Random Access on a selected beam after beam failure detection.",
+    "start_char": 0,
+    "length": 178
+  }
+]

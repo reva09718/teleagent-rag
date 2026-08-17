@@ -1,0 +1,70 @@
+# TeleAgent-RAG Default Configuration
+
+models:
+  generation:
+    name: "AliMaatouk/LLama-3-8B-Tele-it"
+    params: "8B"
+    device: "auto"
+    quantization: "int8"
+  lightweight:
+    name: "AliMaatouk/Llama-3.2-3B-Tele-it"
+    params: "3B"
+    device: "cpu"
+    quantization: "int4"
+    # Optional LoRA adapter fine-tuned on TeleQnA. Leave null to use the base
+    # model; set to e.g. "data/models/lora_adapter" after training.
+    adapter_path: "data/models/lora_adapter"
+  verification:
+    name: "AliMaatouk/Gemma-2-2B-Tele"
+    params: "2B"
+    device: "auto"
+    quantization: "int8"
+  embedding:
+    name: "BAAI/bge-large-en-v1.5"
+    params: "335M"
+    device: "cpu"
+    # A fine-tuned BGE (data/models/bge-finetuned) can be used locally for
+    # slightly better retrieval. It's excluded from git (1.3 GB). To use it,
+    # run ingestion/bge_finetune.py and change this to "data/models/bge-finetuned".
+  reranker:
+    name: "BAAI/bge-reranker-v2-m3"
+    params: "560M"
+    device: "cuda"
+
+retrieval:
+  chunk_size_section: 2048
+  chunk_size_paragraph: 512
+  chunk_overlap: 128
+  top_k_retrieve: 20
+  top_k_rerank: 5
+  similarity_threshold: 0.65
+  index_type: "Flat"
+  # Adaptive RAG: if the top reranker relevance (0..1) is below this, the
+  # question is treated as out-of-KB-scope (KB = TS 38.331 / TS 38.300).
+  relevance_gate: 0.50
+
+verification:
+  # Fraction-of-claims-grounded threshold for the embedding/reranker faithfulness
+  # scorer (0..1). 0.55 balances precision vs. unnecessary self-correction loops.
+  faithfulness_threshold: 0.55
+  max_retry_attempts: 3
+  # Use the CPU cross-encoder reranker for grounding (more accurate, slower).
+  # Default false -> use the GPU BGE embedder (near-instant cosine grounding).
+  use_reranker: false
+
+router:
+  input_dim: 1024
+  hidden_dim: 256
+  num_categories: 4
+  categories: ["rrc", "oran", "optimization", "general"]
+
+evaluation:
+  teleqna_path: "data/TeleQnA"
+  teleqna_password: "teleqnadataset"
+  benchmark_sample_size: 100
+
+paths:
+  data_dir: "data"
+  index_dir: "data/faiss_indexes"
+  docs_dir: "data/3gpp_docs"
+  models_cache: "data/models"

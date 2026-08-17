@@ -1,0 +1,288 @@
+{
+  "summary": {
+    "n": 20,
+    "accuracy_rag": 0.65,
+    "avg_latency_s": 1.67,
+    "rag_used_rate": 0.1,
+    "by_category": {
+      "Lexicon": {
+        "n": 1,
+        "rag": 1,
+        "base": 1,
+        "acc_rag": 1.0,
+        "acc_base": 1.0
+      },
+      "Research overview": {
+        "n": 5,
+        "rag": 5,
+        "base": 5,
+        "acc_rag": 1.0,
+        "acc_base": 1.0
+      },
+      "Standards overview": {
+        "n": 2,
+        "rag": 0,
+        "base": 1,
+        "acc_rag": 0.0,
+        "acc_base": 0.5
+      },
+      "Research publications": {
+        "n": 11,
+        "rag": 7,
+        "base": 7,
+        "acc_rag": 0.6364,
+        "acc_base": 0.6364
+      },
+      "Standards specifications": {
+        "n": 1,
+        "rag": 0,
+        "base": 0,
+        "acc_rag": 0.0,
+        "acc_base": 0.0
+      }
+    },
+    "accuracy_baseline": 0.7
+  },
+  "results": [
+    {
+      "question": "What does GERAN stand for?",
+      "category": "Lexicon",
+      "gold": 3,
+      "pred_rag": 3,
+      "correct_rag": true,
+      "relevance": 0.527,
+      "used_rag": false,
+      "latency": 2.06,
+      "pred_base": 3,
+      "correct_base": true
+    },
+    {
+      "question": "What are the limitations of energy harvesting from natural sources?",
+      "category": "Research overview",
+      "gold": 1,
+      "pred_rag": 1,
+      "correct_rag": true,
+      "relevance": 0.5,
+      "used_rag": false,
+      "latency": 1.74,
+      "pred_base": 1,
+      "correct_base": true
+    },
+    {
+      "question": "What is the purpose of IUC in NR Sidelink enhancement? [3GPP Release 17]",
+      "category": "Standards overview",
+      "gold": 2,
+      "pred_rag": 5,
+      "correct_rag": false,
+      "relevance": 0.645,
+      "used_rag": true,
+      "latency": 1.99,
+      "pred_base": 2,
+      "correct_base": true
+    },
+    {
+      "question": "What is the purpose of the ultra-lean design principle in NR?",
+      "category": "Research publications",
+      "gold": 2,
+      "pred_rag": 2,
+      "correct_rag": true,
+      "relevance": 0.523,
+      "used_rag": false,
+      "latency": 1.72,
+      "pred_base": 2,
+      "correct_base": true
+    },
+    {
+      "question": "What is the focus of resource rationing in wireless Federated Learning?",
+      "category": "Research publications",
+      "gold": 4,
+      "pred_rag": 2,
+      "correct_rag": false,
+      "relevance": 0.5,
+      "used_rag": false,
+      "latency": 1.72,
+      "pred_base": 2,
+      "correct_base": false
+    },
+    {
+      "question": "What type of modulation scheme is used in visible light backscatter communications systems?",
+      "category": "Research overview",
+      "gold": 2,
+      "pred_rag": 2,
+      "correct_rag": true,
+      "relevance": 0.548,
+      "used_rag": false,
+      "latency": 1.73,
+      "pred_base": 2,
+      "correct_base": true
+    },
+    {
+      "question": "What is the purpose of the SMF Service Context Transfer procedures? [3GPP Release 18]",
+      "category": "Standards specifications",
+      "gold": 5,
+      "pred_rag": 2,
+      "correct_rag": false,
+      "relevance": 0.613,
+      "used_rag": false,
+      "latency": 1.89,
+      "pred_base": 2,
+      "correct_base": false
+    },
+    {
+      "question": "What is the theoretical bit packing for QPSK modulation?",
+      "category": "Research publications",
+      "gold": 2,
+      "pred_rag": 2,
+      "correct_rag": true,
+      "relevance": 0.667,
+      "used_rag": true,
+      "latency": 1.61,
+      "pred_base": 2,
+      "correct_base": true
+    },
+    {
+      "question": "Which scattering mechanism mainly attenuates the FSO (free-space optics) beam?",
+      "category": "Research publications",
+      "gold": 2,
+      "pred_rag": 3,
+      "correct_rag": false,
+      "relevance": 0.501,
+      "used_rag": false,
+      "latency": 1.71,
+      "pred_base": 3,
+      "correct_base": false
+    },
+    {
+      "question": "What are computation-intensive applications?",
+      "category": "Research publications",
+      "gold": 2,
+      "pred_rag": 2,
+      "correct_rag": true,
+      "relevance": 0.5,
+      "used_rag": false,
+      "latency": 1.75,
+      "pred_base": 2,
+      "correct_base": true
+    },
+    {
+      "question": "What is the maximum transmission power in the U-NII-3 band in the United States?",
+      "category": "Standards overview",
+      "gold": 4,
+      "pred_rag": 1,
+      "correct_rag": false,
+      "relevance": 0.512,
+      "used_rag": false,
+      "latency": 1.85,
+      "pred_base": 1,
+      "correct_base": false
+    },
+    {
+      "question": "What is the mission of the O-RAN Alliance?",
+      "category": "Research publications",
+      "gold": 2,
+      "pred_rag": 2,
+      "correct_rag": true,
+      "relevance": 0.5,
+      "used_rag": false,
+      "latency": 1.09,
+      "pred_base": 2,
+      "correct_base": true
+    },
+    {
+      "question": "What are the two new application scenarios introduced by 5G?",
+      "category": "Research publications",
+      "gold": 1,
+      "pred_rag": 1,
+      "correct_rag": true,
+      "relevance": 0.508,
+      "used_rag": false,
+      "latency": 1.83,
+      "pred_base": 1,
+      "correct_base": true
+    },
+    {
+      "question": "What is the role of the mmWave bridge service node, also known as the customer premise equipment (CPE)?",
+      "category": "Research publications",
+      "gold": 2,
+      "pred_rag": 5,
+      "correct_rag": false,
+      "relevance": 0.5,
+      "used_rag": false,
+      "latency": 1.86,
+      "pred_base": 5,
+      "correct_base": false
+    },
+    {
+      "question": "What is the purpose of cookies in IKE key determination?",
+      "category": "Research publications",
+      "gold": 3,
+      "pred_rag": 5,
+      "correct_rag": false,
+      "relevance": 0.5,
+      "used_rag": false,
+      "latency": 1.52,
+      "pred_base": 5,
+      "correct_base": false
+    },
+    {
+      "question": "What is the advantage of using non-overlapping windows in single-carrier (SC) modulation in the THz band?",
+      "category": "Research overview",
+      "gold": 2,
+      "pred_rag": 2,
+      "correct_rag": true,
+      "relevance": 0.502,
+      "used_rag": false,
+      "latency": 1.68,
+      "pred_base": 2,
+      "correct_base": true
+    },
+    {
+      "question": "What is the purpose of a Permissioned Distributed Ledger (PDL)?",
+      "category": "Research publications",
+      "gold": 1,
+      "pred_rag": 1,
+      "correct_rag": true,
+      "relevance": 0.501,
+      "used_rag": false,
+      "latency": 0.98,
+      "pred_base": 1,
+      "correct_base": true
+    },
+    {
+      "question": "What is the tradeoff involved in cooperative multiband cognitive radio networks?",
+      "category": "Research overview",
+      "gold": 1,
+      "pred_rag": 1,
+      "correct_rag": true,
+      "relevance": 0.5,
+      "used_rag": false,
+      "latency": 1.85,
+      "pred_base": 1,
+      "correct_base": true
+    },
+    {
+      "question": "What is the term used to describe the use of quantum computing capabilities on top of multi-agent reinforcement learning",
+      "category": "Research publications",
+      "gold": 5,
+      "pred_rag": 5,
+      "correct_rag": true,
+      "relevance": 0.501,
+      "used_rag": false,
+      "latency": 1.15,
+      "pred_base": 5,
+      "correct_base": true
+    },
+    {
+      "question": "What is the tradeoff between control-plane overheads and user-plane QoS (Quality-of-Service) in SDN (Software-Defined Ne",
+      "category": "Research overview",
+      "gold": 2,
+      "pred_rag": 2,
+      "correct_rag": true,
+      "relevance": 0.58,
+      "used_rag": false,
+      "latency": 1.64,
+      "pred_base": 2,
+      "correct_base": true
+    }
+  ]
+}

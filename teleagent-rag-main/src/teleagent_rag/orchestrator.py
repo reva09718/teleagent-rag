@@ -2,8 +2,9 @@
 
 Memory layout for a 6 GB GPU (RTX 4050):
   - Generation LLM (Llama-3.2-3B-Tele-it)  -> GPU, 4-bit NF4   (~2.3 GB)
-  - BGE-Large embedder                     -> GPU              (~1.3 GB)
-  - BGE-Reranker-v2-m3 (cross-encoder)      -> CPU             (shared by
+  - BGE-Large embedder                     -> CPU              (~1.3 GB
+        of VRAM freed; serve-time embedding is one query + a few claims)
+  - BGE-Reranker-v2-m3 (cross-encoder)      -> GPU             (shared by
         the Retrieval Agent for re-ranking AND the Verification Agent for
         claim grounding, so it is loaded only once)
 """
@@ -92,7 +93,7 @@ class TeleAgentRAG:
             adapter_path=self.config["models"]["lightweight"].get("adapter_path"),
         )
         # Reuse already-loaded models for grounding — no extra model is loaded
-        # for verification. Embedder (GPU) is the fast default; the CPU
+        # for verification. The CPU embedder is the fast default; the GPU
         # cross-encoder reranker is opt-in for higher accuracy.
         verify_reranker = (self.retrieval_agent.reranker
                            if self.config["verification"].get("use_reranker")

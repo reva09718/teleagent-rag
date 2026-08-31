@@ -48,8 +48,8 @@ verification:
   # scorer (0..1). 0.55 balances precision vs. unnecessary self-correction loops.
   faithfulness_threshold: 0.55
   max_retry_attempts: 3
-  # Use the CPU cross-encoder reranker for grounding (more accurate, slower).
-  # Default false -> use the GPU BGE embedder (near-instant cosine grounding).
+  # Use the GPU cross-encoder reranker for grounding (more accurate, slower).
+  # Default false -> use the CPU BGE embedder (near-instant cosine grounding).
   use_reranker: false
 
 router:

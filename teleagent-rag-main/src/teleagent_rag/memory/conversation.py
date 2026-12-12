@@ -1,7 +1,7 @@
 """Multi-turn conversation memory for TeleAgent-RAG."""
 
 from typing import List, Dict
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 
 
 @dataclass
@@ -40,7 +40,8 @@ class ConversationMemory:
         context_parts = []
         for i, turn in enumerate(self.turns[-3:], 1):  # Last 3 turns
             context_parts.append("Previous Q{0}: {1}".format(i, turn.question))
-            context_parts.append("Previous A{0}: {1}".format(i, turn.answer[:200]))
+            if turn.faithful:
+                context_parts.append("Previous A{0}: {1}".format(i, turn.answer[:200]))
 
         return "\n".join(context_parts)
 

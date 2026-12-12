@@ -116,7 +116,7 @@ class AnomalyAgent:
             # Still try to retrieve 3GPP context for troubleshooting.
             chunks = retrieval_agent.retrieve(
                 f"{alarm_text} failure cause troubleshooting 3GPP",
-                top_k=top_k)
+                top_k=top_k, keyword_query=alarm_text)
             return {
                 "matched_alarms": [],
                 "chunks": chunks,
@@ -132,7 +132,7 @@ class AnomalyAgent:
         print(f"[Anomaly] Top match: {top_alarm['alarm_id']} "
               f"({top_alarm['alarm_type']}, score={matches[0][1]:.2f})")
 
-        chunks = retrieval_agent.retrieve(search_query, top_k=top_k)
+        chunks = retrieval_agent.retrieve(search_query, top_k=top_k, keyword_query=alarm_text)
 
         return {
             "matched_alarms": [

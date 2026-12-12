@@ -44,6 +44,11 @@ retrieval:
   relevance_gate: 0.50
 
 verification:
+  # Use "nli" to opt into the CPU NLI verifier.
+  mode: "similarity"
+  nli_model: "cross-encoder/nli-deberta-v3-xsmall"
+  nli_pair_budget: 10
+  nli_confidence: 0.70
   # Fraction-of-claims-grounded threshold for the embedding/reranker faithfulness
   # scorer (0..1). 0.55 balances precision vs. unnecessary self-correction loops.
   faithfulness_threshold: 0.55

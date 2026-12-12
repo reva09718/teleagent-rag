@@ -6,6 +6,8 @@ import faiss
 import numpy as np
 from typing import List, Dict, Optional
 
+from .keyword_index import KeywordIndex, chunk_id
+
 
 def build_faiss_index(embeddings: np.ndarray, index_type: str = "Flat") -> faiss.Index:
     """Build a FAISS index from embeddings."""
@@ -52,20 +54,38 @@ class VectorStore:
         self.metadata_path = metadata_path
         self.index: Optional[faiss.Index] = None
         self.metadata: List[Dict] = []
+        self.keyword_index: Optional[KeywordIndex] = None
 
     def build(self, embeddings: np.ndarray, chunks: List[Dict], index_type: str = "Flat"):
         """Build index from embeddings and chunk metadata."""
         self.index = build_faiss_index(embeddings, index_type)
-        self.metadata = chunks
+        self._prepare_metadata(chunks)
         save_index(self.index, self.index_path)
         with open(self.metadata_path, 'w', encoding='utf-8') as f:
-            json.dump(chunks, f, ensure_ascii=False, indent=2)
+            json.dump(self.metadata, f, ensure_ascii=False, indent=2)
 
     def load(self):
         """Load index and metadata from disk."""
         self.index = load_index(self.index_path)
         with open(self.metadata_path, 'r', encoding='utf-8') as f:
-            self.metadata = json.load(f)
+            self._prepare_metadata(json.load(f))
+
+    def _prepare_metadata(self, chunks: List[Dict]):
+        # Older indexes have no stored IDs. Derive the same IDs when loading them.
+        self.metadata = [dict(chunk, chunk_id=chunk_id(chunk)) for chunk in chunks]
+        self.keyword_index = None
+        try:
+            self.keyword_index = KeywordIndex(self.metadata)
+        except (MemoryError, OverflowError) as exc:
+            print(f"[!] Keyword index unavailable; using FAISS: {exc}")
+
+    def search_keywords(self, query: str, k: int = 20) -> List[Dict]:
+        if self.keyword_index is None:
+            return []
+        return [
+            dict(self.metadata[index], index=index)
+            for index in self.keyword_index.search(query, k)
+        ]
 
     def search(self, query_embedding: np.ndarray, k: int = 5) -> List[Dict]:
         """Search and return chunks with scores."""

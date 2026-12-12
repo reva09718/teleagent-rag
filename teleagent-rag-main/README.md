@@ -20,18 +20,18 @@ loop** to answer telecom questions grounded in real 3GPP specifications, with so
 citations and structured root cause analysis for O-RAN alarm detection.
 
 Built to run **fully locally on a consumer laptop GPU** (tested on RTX 4050, 6 GB VRAM):
-4-bit quantized LLM, peak memory < 5 GB, end-to-end latency 5–15 s.
+4-bit quantized Tele-Llama and a GPU reranker, with CPU embedding, BM25, routing, and similarity verification.
 
 ### What makes this different
 
 | Feature | How it works |
 |---|---|
-| **4-agent pipeline** | Query → Retrieval → Generation → Verification, coordinated by a state-machine orchestrator |
-| **Self-correction loop** | If verification fails (faithfulness < threshold), the system re-formulates the query, re-retrieves, and re-generates — up to 3 attempts |
-| **Adaptive RAG gating** | Measures retrieval relevance; only injects 3GPP context when on-topic. Prevents out-of-domain context from degrading answers |
-| **NN Router filtering** | Custom ~1M-param MLP predicts query category; filters FAISS candidates to matching docs when confident (>70%) — boosts MRR from 0.52 to 0.77 |
+| **LangGraph pipeline** | Query → Retrieval → Generation → Verification, with an optional follow-up planner and a diagnostic branch |
+| **Self-correction loop** | Revise contradicted claims against the available evidence or retrieve more for unsupported claims. The default is three total drafts. |
+| **Adaptive retrieval** | Weak reranker scores can trigger a broader search. That retry and an optional targeted follow-up share one extra search before the first draft. |
+| **Hybrid retrieval** | Fuse full-corpus FAISS and BM25 rankings with RRF. A confident router can fill five of the 20 reranker slots after the top 15 are selected. |
 | **Anomaly detection** | Semantic alarm matching against 24-pattern O-RAN alarm KB + SpotLight real KPI data (MobiCom 2024) with KPI-to-text bridge |
-| **Deterministic faithfulness** | Claim-level grounding (RAGAS-style) using already-loaded BGE models — sub-second, no LLM-as-a-judge |
+| **Claim verification** | BGE similarity checks answer claims against the retrieved evidence. Set `verification.mode: nli` to opt into CPU NLI. |
 | **Intent-aware generation** | RCA queries get diagnostic prompts; configuration queries get step-by-step guidance |
 | **100% local / open-weight** | No proprietary API calls at runtime. All models Apache 2.0 / MIT |
 
@@ -222,6 +222,10 @@ requiring 16+ GB VRAM and losing the laptop-deployable advantage.
 
 ## Architecture
 
+NLI mode loads its pretrained verifier on CPU. The weights are
+downloaded on first use when absent from the local cache. Set
+`verification.nli_model` to a local model directory for an offline setup.
+
 ```
 User Query
     │
@@ -231,7 +235,7 @@ User Query
 └──────┬──────┘
        ▼
 ┌──────────────────┐
-│ Retrieval Agent  │  NN Router (category filter) → BGE-Large embed → FAISS → BGE-Reranker
+│ Retrieval Agent  │  BGE/FAISS + BM25 → RRF → 15+5 shortlist → BGE reranker
 └──────┬───────────┘
        ▼
 ┌──────────────────┐
@@ -239,14 +243,14 @@ User Query
 └──────┬───────────┘
        ▼
 ┌──────────────────┐
-│ Verification     │  Claim-level grounding (reuses BGE embedder/reranker)
-│ Agent            │  Faithfulness score → pass/fail
+│ Verification     │  BGE similarity by default, with optional CPU NLI
+│ Agent            │  Claim-level support, contradiction, or missing evidence
 └──────┬───────────┘
        │
        ├── PASS → Return answer + sources + confidence
        │
-       └── FAIL → Re-formulate query → Re-retrieve (more chunks) → Re-generate
-                  (max 3 attempts, then return best effort)
+       └── FAIL → Revise from the cited evidence or retrieve for missing evidence
+                  (up to 3 drafts, then return verified findings and gaps)
 
 ┌──────────────────┐
 │ Anomaly Agent    │  O-RAN alarm matching (24-pattern KB) + KPI-to-text bridge
@@ -384,7 +388,6 @@ Full story in [docs/ax.md](docs/ax.md). Highlights:
 - Conversation memory: multi-turn context for follow-up questions
 
 **What didn't work (and how we handled it):**
-- LangGraph on Windows (greenlet build failure) → custom state machine
 - bitsandbytes ≥0.46 vs torch 2.6 → pinned to 0.45.3
 - Loading 3B in fp16 on 6 GB (OOM) → 4-bit quantization
 - LLM-as-a-judge verifier (slow, noisy) → deterministic claim grounding

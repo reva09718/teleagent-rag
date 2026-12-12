@@ -112,7 +112,9 @@ class GenerationAgent:
             return self._INTENT_PROMPTS[intent]
         return self.SYSTEM_PROMPT
 
-    def _build_context(self, context_chunks: list, max_chunks: int = 4,
+    PROMPT_CHUNKS = 4
+
+    def _build_context(self, context_chunks: list, max_chunks: int = PROMPT_CHUNKS,
                        char_budget: int = 600) -> str:
         parts = []
         for i, chunk in enumerate(context_chunks[:max_chunks]):
@@ -124,19 +126,47 @@ class GenerationAgent:
         return "\n\n".join(parts)
 
     def generate(self, query: str, context_chunks: list,
-                 max_new_tokens: int = 256, intent: str = "general") -> str:
-        """Generate an answer from query + retrieved context."""
+                 max_new_tokens: int = 256, intent: str = "general", *,
+                 conversation_context: str = "", verification_feedback: str = "") -> str:
+        """Generate an answer from the question and the retrieved evidence."""
         context = self._build_context(context_chunks)
         user_msg = (
             f"Context from 3GPP specifications:\n{context}\n\n"
             f"Question: {query}"
         )
-        system = self._INTENT_PROMPTS.get(intent, self.SYSTEM_PROMPT)
-        prompt = build_prompt(system, user_msg)
+        if conversation_context:
+            user_msg += f"\n\nEarlier conversation:\n{conversation_context}"
+        if verification_feedback:
+            user_msg += f"\n\nVerification feedback:\n{verification_feedback}"
+        return self.complete(self._system_prompt_for(intent), user_msg,
+                             max_new_tokens, repetition_penalty=1.2)
+
+    def plan_follow_up(self, question: str, chunks: list) -> str:
+        """Ask the loaded answer model whether one missing fact warrants a search."""
+        system = (
+            "You plan searches of 3GPP specifications. Find one part of the user question "
+            "that the excerpts leave unanswered. Write only a few search keywords for that "
+            'part in double quotes, or "null" if another search would add little. '
+            "Use timer names, message names, and clause numbers only when they are in the "
+            "question or excerpts. Do not quote an excerpt or write an answer."
+        )
+        passages = self._build_context(chunks, max_chunks=3, char_budget=400)
+        user = (f"Retrieved excerpts:\n{passages}\n\nOriginal question: {question}\n\n"
+                "Search keywords for the unanswered part (or null):")
+        return self.complete(system, user, max_new_tokens=40,
+                             assistant_prefix='"', stop_at='"')
+
+    def complete(self, system: str, user: str, max_new_tokens: int,
+                 *, repetition_penalty: float = 1.0, assistant_prefix: str = "",
+                 stop_at: str = "") -> str:
+        """Run a bounded deterministic completion with the shared Tele-Llama."""
+        prompt = build_prompt(system, user) + assistant_prefix
         enc = self.tokenizer(prompt, return_tensors="pt",
                              add_special_tokens=False).to(self.model.device)
         input_len = enc["input_ids"].shape[1]
         gen_inputs = dict(enc)
+        if stop_at:
+            gen_inputs.update(stop_strings=[stop_at], tokenizer=self.tokenizer)
 
         with torch.no_grad():
             outputs = self.model.generate(
@@ -145,7 +175,7 @@ class GenerationAgent:
                 do_sample=False,
                 temperature=None,
                 top_p=None,
-                repetition_penalty=1.2,
+                repetition_penalty=repetition_penalty,
                 pad_token_id=self.tokenizer.pad_token_id,
                 eos_token_id=self._eot_ids,
             )
@@ -157,7 +187,7 @@ class GenerationAgent:
             idx = text.find(marker)
             if idx > 0:
                 text = text[:idx].strip()
-        return text
+        return assistant_prefix + text
 
     def answer_mcq(self, question: str, options: list,
                    context_chunks: list = None) -> int:

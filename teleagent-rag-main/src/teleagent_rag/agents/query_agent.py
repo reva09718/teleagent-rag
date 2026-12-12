@@ -1,7 +1,9 @@
 """Query Agent — intent parsing, terminology expansion, query enhancement."""
 
 import re
-from typing import Dict, List
+from typing import Dict, List, Optional, Tuple
+
+from ..ingestion.keyword_index import tokenize
 
 
 TELECOM_GLOSSARY = {
@@ -51,6 +53,14 @@ class QueryAgent:
             'search_query': self._build_search_query(query, expanded)
         }
 
+    def abbreviation_lookup(self, query: str) -> Optional[Tuple[str, str]]:
+        """Recognize short requests for the meaning of one known abbreviation."""
+        question = query.strip().rstrip("?.").strip().casefold()
+        match = re.fullmatch(r"what does ([\w-]+) stand for", question)
+        term = match[1] if match else re.sub(r"^(?:what is |define )", "", question)
+        expansion = self.glossary.get(term)
+        return (term, expansion) if expansion else None
+
     def _detect_intent(self, query: str) -> str:
         """Classify query intent."""
         q = query.lower()
@@ -71,10 +81,10 @@ class QueryAgent:
     def _expand_terminology(self, query: str) -> List[str]:
         """Expand abbreviations found in the query."""
         expanded = []
-        q = query.lower()
+        terms = set(tokenize(query))
 
         for abbr, full in self.glossary.items():
-            if abbr in q:
+            if abbr in terms:
                 expanded.append(f"{abbr} = {full}")
 
         return expanded
@@ -99,6 +109,6 @@ class QueryAgent:
     def _build_search_query(self, query: str, expanded: List[str]) -> str:
         """Build an enhanced search query."""
         if expanded:
-            terms = ' '.join([e.split(' = ')[0] for e in expanded[:3]])
+            terms = ' '.join([term.split(' = ', 1)[1] for term in expanded[:3]])
             return f"{query} {terms}"
         return query

@@ -1,26 +1,22 @@
-"""TeleAgent-RAG Orchestrator — state machine with self-correction loop.
+"""LangGraph orchestration for local TeleAgent-RAG."""
 
-Memory layout for a 6 GB GPU (RTX 4050):
-  - Generation LLM (Llama-3.2-3B-Tele-it)  -> GPU, 4-bit NF4   (~2.3 GB)
-  - BGE-Large embedder                     -> CPU              (~1.3 GB
-        of VRAM freed; serve-time embedding is one query + a few claims)
-  - BGE-Reranker-v2-m3 (cross-encoder)      -> GPU             (shared by
-        the Retrieval Agent for re-ranking AND the Verification Agent for
-        claim grounding, so it is loaded only once)
-"""
-
+import json
+import re
 import time
-import yaml
-from typing import Dict, List
 from dataclasses import dataclass, field
+from typing import Dict, List, Optional, TypedDict
 
+import yaml
+from langgraph.graph import END, START, StateGraph
+
+from .agents.anomaly_agent import AnomalyAgent
+from .agents.generation_agent import GenerationAgent
 from .agents.query_agent import QueryAgent
 from .agents.retrieval_agent import RetrievalAgent
-from .agents.generation_agent import GenerationAgent
 from .agents.verification_agent import VerificationAgent
-from .agents.anomaly_agent import AnomalyAgent
 from .ingestion.embedder import Embedder
 from .ingestion.indexer import VectorStore
+from .ingestion.keyword_index import chunk_id, tokenize
 from .memory.conversation import ConversationMemory
 
 
@@ -37,6 +33,26 @@ class RAGResult:
     latency: float = 0.0
     relevance: float = 0.0
     grounded: bool = True
+
+
+class RAGState(TypedDict, total=False):
+    question: str
+    conversation_context: str
+    use_memory: bool
+    parsed_query: Dict
+    search_query: str
+    intent: str
+    chunks: List[Dict]
+    abbreviation: Optional[tuple]
+    definition_found: bool
+    relevance: Optional[float]
+    extra_searches: int
+    follow_up_query: str
+    draft: str
+    verification: Dict
+    attempts: int
+    diagnostic: bool
+    anomaly: Dict
 
 
 def run_query(question: str, config_path: str = "configs/default.yaml") -> str:
@@ -60,203 +76,347 @@ def run_query(question: str, config_path: str = "configs/default.yaml") -> str:
 
 
 class TeleAgentRAG:
-    """Multi-agent RAG orchestrator with a self-correction loop."""
+    """Coordinate the existing agents in a single compiled graph."""
 
     def __init__(self, config_path: str = "configs/default.yaml"):
-        with open(config_path, "r", encoding="utf-8") as f:
-            self.config = yaml.safe_load(f)
+        with open(config_path, encoding="utf-8") as config_file:
+            self.config = yaml.safe_load(config_file)
 
         print("[*] Initializing TeleAgent-RAG...")
-
         paths = self.config["paths"]
-        # Serve-time embedding is a single query + a few claims, so CPU is fine
-        # and frees ~1.3 GB of VRAM for the 4-bit LLM + GPU reranker.
+        retrieval = self.config["retrieval"]
+        verification = self.config["verification"]
+        models = self.config["models"]
         self.embedder = Embedder(
-            model_name=self.config["models"]["embedding"]["name"],
-            device=self.config["models"]["embedding"].get("device") or "cpu",
+            model_name=models["embedding"]["name"],
+            device=models["embedding"].get("device") or "cpu",
         )
         self.vector_store = VectorStore(
             index_path=f"{paths['index_dir']}/main.index",
             metadata_path=f"{paths['index_dir']}/main_meta.json",
         )
-
         self.query_agent = QueryAgent()
         self.retrieval_agent = RetrievalAgent(
             self.embedder, self.vector_store,
             router_path=f"{paths['models_cache']}/nn_router.pt",
             categories=self.config["router"]["categories"],
             use_reranker=True,
-            reranker_device=self.config["models"]["reranker"].get("device"),
+            reranker_device=models["reranker"].get("device"),
+            candidate_k=retrieval.get("top_k_retrieve", 20),
         )
         self.generation_agent = GenerationAgent(
-            model_name=self.config["models"]["lightweight"]["name"],
-            adapter_path=self.config["models"]["lightweight"].get("adapter_path"),
+            model_name=models["lightweight"]["name"],
+            adapter_path=models["lightweight"].get("adapter_path"),
         )
-        # Reuse already-loaded models for grounding — no extra model is loaded
-        # for verification. The CPU embedder is the fast default; the GPU
-        # cross-encoder reranker is opt-in for higher accuracy.
-        verify_reranker = (self.retrieval_agent.reranker
-                           if self.config["verification"].get("use_reranker")
-                           else None)
         self.verification_agent = VerificationAgent(
             embedder=self.embedder,
-            reranker=verify_reranker,
+            reranker=self.retrieval_agent.reranker if verification.get("use_reranker") else None,
+            mode=verification.get("mode", "similarity"),
+            nli_model=verification.get("nli_model", "cross-encoder/nli-deberta-v3-xsmall"),
+            pair_budget=verification.get("nli_pair_budget", 10),
+            nli_confidence=verification.get("nli_confidence", 0.70),
         )
         self.anomaly_agent = AnomalyAgent(self.embedder)
 
-        self.max_attempts = self.config["verification"]["max_retry_attempts"]
-        self.threshold = self.config["verification"]["faithfulness_threshold"]
-        self.top_k = self.config["retrieval"].get("top_k_rerank", 5)
-        self.relevance_gate = self.config["retrieval"].get("relevance_gate", 0.50)
+        self.max_attempts = max(1, verification.get("max_retry_attempts", 3))
+        self.threshold = verification["faithfulness_threshold"]
+        self.top_k = retrieval.get("top_k_rerank", 5)
+        self.relevance_gate = retrieval.get("relevance_gate", 0.50)
+        self.follow_up_enabled = retrieval.get("follow_up_enabled", True)
         self.memory = ConversationMemory(max_turns=5)
-
+        self.graph = self._build_graph()
         print("[*] TeleAgent-RAG initialized")
 
+    def _build_graph(self):
+        graph = StateGraph(RAGState)
+        graph.add_node("query", self._parse_query)
+        graph.add_node("retrieval", self._retrieve)
+        graph.add_node("plan_follow_up", self._plan_follow_up)
+        graph.add_node("anomaly", self._analyze_anomaly)
+        graph.add_node("generation", self._generate)
+        graph.add_node("verification", self._verify)
+
+        graph.add_conditional_edges(START, lambda state: "anomaly" if state["diagnostic"] else "query",
+                                    ["anomaly", "query"])
+        graph.add_edge("query", "retrieval")
+        graph.add_conditional_edges("retrieval", self._after_retrieval,
+                                    ["retrieval", "plan_follow_up", "generation", END])
+        graph.add_conditional_edges(
+            "plan_follow_up",
+            lambda state: "retrieval" if state["follow_up_query"] else "generation",
+            ["retrieval", "generation"],
+        )
+        graph.add_edge("anomaly", "generation")
+        graph.add_edge("generation", "verification")
+        graph.add_conditional_edges("verification", self._after_verification,
+                                    ["generation", "retrieval", END])
+        return graph.compile()
+
     def load_index(self):
-        """Load the pre-built FAISS index."""
+        """Load the prebuilt FAISS index and prepare BM25 from its metadata."""
         self.vector_store.load()
 
-    def query(self, question: str, use_memory: bool = True) -> RAGResult:
-        """Run the full multi-agent pipeline with self-correction.
+    def _parse_query(self, state: RAGState) -> RAGState:
+        parsed = self.query_agent.parse(state["question"])
+        search_query = parsed.get("search_query", state["question"])
+        use_memory = state["use_memory"]
+        if use_memory:
+            search_query = self.memory.get_enhanced_query(search_query)
+        return {
+            "parsed_query": parsed,
+            "abbreviation": self.query_agent.abbreviation_lookup(state["question"]),
+            "conversation_context": self.memory.get_context() if use_memory else "",
+            "search_query": search_query,
+            "intent": parsed.get("intent", "general"),
+        }
 
-        Args:
-            use_memory: If True, enhance the query with prior conversation
-                context (multi-turn) and store this turn for future use.
-        """
-        t0 = time.time()
-        original_question = question
+    def _retrieve(self, state: RAGState) -> RAGState:
+        search_query = state["search_query"]
+        keyword_query = state["question"]
+        extra_searches = state["extra_searches"]
+        follow_up = state.get("follow_up_query")
+        previous = state.get("chunks", [])
+        attempts = state["attempts"]
 
-        # Enhance follow-up questions with conversation context.
-        if use_memory and len(self.memory) > 0:
-            question = self.memory.get_enhanced_query(question)
+        if not attempts and not extra_searches and "chunks" not in state and state.get("abbreviation"):
+            abbreviation, expansion = state["abbreviation"]
+            evidence = self.retrieval_agent.find_abbreviation(abbreviation, expansion)
+            if evidence is not None:
+                return {
+                    "definition_found": True,
+                    "chunks": [evidence],
+                    "relevance": 1.0,
+                    "draft": f"{evidence['abbreviation']} stands for {expansion}. [Source 1]",
+                    "verification": {
+                        "score": 1.0, "is_faithful": True, "needs_retrieval": False,
+                        "num_claims": 1, "grounded_claims": 1, "refused": False,
+                        "has_citation": True, "mode": "exact_definition",
+                    },
+                }
 
-        # Step 1: Query Agent — parse, expand, enhance.
-        parsed = self.query_agent.parse(question)
-        search_query = parsed.get("search_query", question)
-        intent = parsed.get("intent", "general")
-
-        # Step 2: Retrieval Agent — route + FAISS + rerank.
-        chunks = self.retrieval_agent.retrieve(search_query, top_k=self.top_k)
-        relevance = self.retrieval_agent.max_relevance(chunks)
-        grounded = relevance >= self.relevance_gate
-
-        # For RCA / troubleshooting queries, inject extra context chunks
-        # and mark the intent so the generation agent can tailor its prompt.
-        if intent == 'root_cause_analysis' and grounded:
-            extra_chunks = self.retrieval_agent.retrieve(
-                f"{search_query} failure cause troubleshooting", top_k=self.top_k + 2)
-            seen = {id(c) for c in chunks}
-            for c in extra_chunks:
-                if id(c) not in seen and len(chunks) < self.top_k + 2:
-                    chunks.append(c)
-                    seen.add(id(c))
-
-        answer, verification = "", {"score": 0.0, "is_faithful": False}
-
-        # Steps 3-4: Generation + Verification with self-correction.
-        for attempt in range(1, self.max_attempts + 1):
-            answer = self.generation_agent.generate(
-                question, chunks, intent=intent)
-            verification = self.verification_agent.verify(
-                answer, chunks, threshold=self.threshold
+        if attempts:
+            # This is a verification retry, not another pre-answer search.
+            gap = next(
+                (detail["claim"] for detail in state["verification"].get("claim_details", [])
+                 if detail["status"] == "neutral"),
+                "",
             )
+            terms = " ".join(state["parsed_query"].get("expanded_terms", []))
+            search_query = f"{search_query} {terms} {gap} 3GPP procedure specification"
+            keyword_query = gap or keyword_query
+        elif follow_up:
+            search_query = keyword_query = follow_up
 
-            if verification["is_faithful"]:
-                result = RAGResult(
-                    question=original_question, answer=answer,
-                    sources=self._format_sources(chunks),
-                    verification=verification, attempts=attempt,
-                    faithful=True, parsed_query=parsed,
-                    latency=time.time() - t0,
-                    relevance=relevance, grounded=grounded,
-                )
-                self.memory.add_turn(original_question, answer, result.sources, True)
-                return result
-
-            if attempt < self.max_attempts:
-                print(f"  [!] Faithfulness {verification['score']:.2f} < "
-                      f"{self.threshold} — self-correcting "
-                      f"({attempt}/{self.max_attempts})")
-                enhanced = (f"{question} {' '.join(parsed.get('expanded_terms', []))} "
-                            f"3GPP procedure specification")
-                chunks = self.retrieval_agent.retrieve(
-                    enhanced, top_k=self.top_k + 2
-                )
-
-        # Max attempts reached — return best effort.
-        result = RAGResult(
-            question=original_question, answer=answer,
-            sources=self._format_sources(chunks),
-            verification=verification, attempts=self.max_attempts,
-            faithful=False, parsed_query=parsed,
-            latency=time.time() - t0,
-            relevance=relevance, grounded=grounded,
+        broaden = "chunks" in state and not attempts and not follow_up
+        chunks = self.retrieval_agent.retrieve(
+            search_query, top_k=self.top_k, keyword_query=keyword_query, broaden=broaden
         )
-        self.memory.add_turn(original_question, answer, result.sources, False)
+
+        hop = attempts + 1 if attempts else int("chunks" in state)
+        chunks = [dict(chunk, retrieval_hop=hop) for chunk in chunks]
+        if attempts or follow_up:
+            chunks = self._merge_evidence(previous, chunks)
+        elif broaden and not chunks:
+            chunks = previous
+
+        return {
+            "chunks": chunks,
+            "relevance": self.retrieval_agent.max_relevance(chunks, default=None),
+            "extra_searches": extra_searches + int("chunks" in state and not attempts),
+        }
+
+    def _merge_evidence(self, previous: List[Dict], extra: List[Dict]) -> List[Dict]:
+        """Give both searches a chance to contribute to the existing prompt budget."""
+        seen = {chunk_id(chunk) for chunk in previous}
+        novel = []
+        for chunk in extra:
+            identity = chunk_id(chunk)
+            if identity not in seen:
+                seen.add(identity)
+                novel.append(chunk)
+        if not novel:
+            return previous[:self.top_k]
+
+        # The follow-up looks for one fact. Make room for its best new passage
+        # while retaining as much of the first search as the prompt allows.
+        keep = max(0, min(self.top_k, GenerationAgent.PROMPT_CHUNKS) - 1)
+        return (previous[:keep] + novel[:1] + previous[keep:] + novel[1:])[:self.top_k]
+
+    def _after_retrieval(self, state: RAGState) -> str:
+        if state.get("definition_found"):
+            return END
+        if state["attempts"] or state["extra_searches"]:
+            return "generation"
+        relevance = state["relevance"]
+        if relevance is not None and relevance < self.relevance_gate:
+            return "retrieval"
+        if (self.follow_up_enabled and state["chunks"]
+                and self._likely_multi_part(state["question"], state["intent"])):
+            return "plan_follow_up"
+        return "generation"
+
+    @staticmethod
+    def _likely_multi_part(question: str, intent: str) -> bool:
+        question = question.lower().strip()
+        multipart = question.count("?") > 1 or bool(re.search(
+            r"\b(?:and|then)\s+(?:(?:how|why|when|what|which|where|who)\b|"
+            r"(?:explain|describe|compare|identify|list|diagnose|troubleshoot)\b)", question
+        ))
+        definition = bool(re.match(r"^(?:what (?:is|are)|define)\b", question))
+        return multipart or intent == "comparison" or (intent == "root_cause_analysis" and not definition)
+
+    def _plan_follow_up(self, state: RAGState) -> RAGState:
+        raw = self.generation_agent.plan_follow_up(state["question"], state["chunks"])
+        try:
+            follow_up = json.loads(raw)
+        except (ValueError, TypeError):
+            follow_up = None
+
+        if not isinstance(follow_up, str):
+            return {"follow_up_query": ""}
+        query = follow_up.strip()
+        tokens = tokenize(query)
+        first_queries = (state["search_query"], state["parsed_query"].get("search_query", ""),
+                         state["question"])
+        if (not tokens or query.casefold() in {"null", "none"} or len(query) > 160
+                or len(query.splitlines()) != 1 or query.endswith(".")
+                or any(tokens == tokenize(first) for first in first_queries)):
+            return {"follow_up_query": ""}
+        return {"follow_up_query": query}
+
+    def _analyze_anomaly(self, state: RAGState) -> RAGState:
+        analysis = self.anomaly_agent.analyze(
+            state["question"], self.retrieval_agent, top_k=self.top_k
+        )
+        chunks = analysis["chunks"]
+        return {
+            "anomaly": analysis,
+            "chunks": chunks,
+            "parsed_query": {"mode": "anomaly_detection",
+                             "matched_alarms": len(analysis["matched_alarms"])},
+            "relevance": self.retrieval_agent.max_relevance(chunks, default=None),
+        }
+
+    def _generate(self, state: RAGState) -> RAGState:
+        if state["diagnostic"]:
+            system, user = self.anomaly_agent.build_rca_prompt(state["anomaly"])
+            draft = self.generation_agent.complete(system, user, max_new_tokens=384)
+        else:
+            feedback = self._verification_feedback(state.get("verification", {}))
+            draft = self.generation_agent.generate(
+                state["question"], state["chunks"], intent=state["intent"],
+                conversation_context=state["conversation_context"], verification_feedback=feedback,
+            )
+        return {"draft": draft, "attempts": state["attempts"] + 1}
+
+    @staticmethod
+    def _verification_feedback(verification: Dict) -> str:
+        details = verification.get("claim_details", [])
+        if not details:
+            return ""
+        lines = []
+        for detail in details:
+            if detail["status"] != "contradicted":
+                continue
+            lines.append(f"Revise the contradicted claim: {detail['claim']}")
+            if detail["conflicting_sources"]:
+                lines.append("Flag the disagreement between applicable sources.")
+            for check in detail["checks"]:
+                if check["status"] not in {"supported", "contradicted"}:
+                    continue
+                for source in check["sources"]:
+                    lines.append(f"{check['status'].capitalize()} by [Source {source['number']}] "
+                                 f"{source['doc']} {source['section_id']}: {source['text'][:400]}")
+        lines.append("Use only supported facts. Omit or qualify facts you cannot establish.")
+        return "\n".join(lines[:8])
+
+    def _verify(self, state: RAGState) -> RAGState:
+        return {"verification": self.verification_agent.verify(
+            state["draft"], state["chunks"], threshold=self.threshold
+        )}
+
+    def _after_verification(self, state: RAGState) -> str:
+        verification = state["verification"]
+        if state["diagnostic"] or verification["is_faithful"] or state["attempts"] >= self.max_attempts:
+            return END
+        if verification.get("has_contradiction"):
+            return "generation"
+        return "retrieval" if verification["needs_retrieval"] else "generation"
+
+    @staticmethod
+    def _partial_answer(verification: Dict) -> str:
+        supported, unresolved = [], []
+        for detail in verification.get("claim_details", []):
+            status = detail["status"]
+            claim = detail["claim"]
+            conflict = detail.get("conflicting_sources", False)
+            applicable = {"supported", "contradicted"} if conflict else {status}
+            sources = sorted({
+                source["number"] for check in detail["checks"] if check["status"] in applicable
+                for source in check["sources"]
+            })
+            citations = " ".join(f"[Source {number}]" for number in sources)
+            if status == "supported":
+                supported.append(f"- {claim} {citations}".rstrip())
+            elif status == "contradicted":
+                label = "Applicable sources disagree" if conflict else "Contradicted"
+                unresolved.append(f"- {label} ({citations}). {claim}")
+            else:
+                label = "Unchecked" if status == "unchecked" else "Insufficient evidence"
+                unresolved.append(f"- {label}. {claim}")
+
+        answer = "Supported findings\n" + "\n".join(supported) if supported else (
+            "I could not verify an answer from the retrieved specifications."
+        )
+        if unresolved:
+            answer += "\n\nCould not verify\n" + "\n".join(unresolved)
+        return answer
+
+    def query(self, question: str, use_memory: bool = True) -> RAGResult:
+        """Answer a normal question, optionally using the recent conversation."""
+        return self._run(question, diagnostic=False, use_memory=use_memory)
+
+    def detect_anomaly(self, alarm_text: str) -> RAGResult:
+        """Diagnose an explicit alarm or KPI input and verify the draft once."""
+        return self._run(alarm_text, diagnostic=True, use_memory=False)
+
+    def _run(self, question: str, *, diagnostic: bool, use_memory: bool) -> RAGResult:
+        started = time.perf_counter()
+        state = self.graph.invoke({
+            "question": question,
+            "use_memory": use_memory,
+            "diagnostic": diagnostic,
+            "extra_searches": 0,
+            "attempts": 0,
+        }, config={"recursion_limit": max(25, self.max_attempts * 3 + 7)})
+        verification = state["verification"]
+        faithful = verification["is_faithful"]
+        answer = state["draft"]
+        if not diagnostic and not faithful and verification.get("mode") == "nli":
+            answer = self._partial_answer(verification)
+
+        relevance = state["relevance"]
+        grounded = relevance is not None and relevance >= self.relevance_gate
+        result = RAGResult(
+            question=question, answer=answer, sources=self._format_sources(state["chunks"]),
+            verification=verification, attempts=state["attempts"], faithful=faithful,
+            parsed_query=state["parsed_query"], latency=time.perf_counter() - started,
+            relevance=relevance or 0.0,
+            grounded=state["anomaly"]["has_match"] if diagnostic else grounded,
+        )
+        self.memory.add_turn(question, answer, result.sources, faithful)
         return result
 
     def _format_sources(self, chunks: List[Dict]) -> List[Dict]:
-        """Format source chunks for display."""
+        """Keep citation positions aligned with the public source list."""
         out = []
-        for c in chunks:
-            text = c["text"]
+        for chunk in chunks:
+            text = chunk["text"]
             out.append({
                 "text": (text[:200] + "...") if len(text) > 200 else text,
-                "section_id": c.get("section_id", ""),
-                "doc": c.get("doc", ""),
-                "distance": c.get("distance", 0),
-                "score": c.get("rerank_score", c.get("distance", 0)),
+                "section_id": chunk.get("section_id", ""),
+                "doc": chunk.get("doc", ""),
+                "distance": chunk.get("distance", 0),
+                "score": chunk.get("rerank_score", chunk.get("distance", 0)),
             })
         return out
-
-    def detect_anomaly(self, alarm_text: str) -> RAGResult:
-        """Run the anomaly detection pipeline on an alarm log or description.
-
-        This routes the input through the Anomaly Agent (semantic alarm
-        matching) + Retrieval Agent (3GPP troubleshooting context) +
-        Generation Agent (structured RCA) + Verification Agent.
-        """
-        t0 = time.time()
-
-        analysis = self.anomaly_agent.analyze(
-            alarm_text, self.retrieval_agent, top_k=self.top_k)
-
-        system, user = AnomalyAgent.build_rca_prompt(analysis)
-        from .prompt_format import build_prompt as _bp
-        prompt = _bp(system, user)
-
-        enc = self.generation_agent.tokenizer(
-            prompt, return_tensors="pt", add_special_tokens=False
-        ).to(self.generation_agent.model.device)
-        input_len = enc["input_ids"].shape[1]
-
-        import torch as _t
-        with _t.no_grad():
-            outputs = self.generation_agent.model.generate(
-                **enc, max_new_tokens=384, do_sample=False,
-                temperature=None, top_p=None,
-                pad_token_id=self.generation_agent.tokenizer.pad_token_id,
-                eos_token_id=self.generation_agent._eot_ids,
-            )
-        answer = self.generation_agent.tokenizer.decode(
-            outputs[0, input_len:], skip_special_tokens=True).strip()
-
-        verification = self.verification_agent.verify(
-            answer, analysis["chunks"], threshold=self.threshold)
-
-        latency = time.time() - t0
-        result = RAGResult(
-            question=alarm_text, answer=answer,
-            sources=self._format_sources(analysis["chunks"]),
-            verification=verification,
-            attempts=1,
-            faithful=verification["is_faithful"],
-            parsed_query={"mode": "anomaly_detection",
-                          "matched_alarms": len(analysis["matched_alarms"])},
-            latency=latency,
-            relevance=self.retrieval_agent.max_relevance(analysis["chunks"]),
-            grounded=analysis["has_match"],
-        )
-        self.memory.add_turn(alarm_text, answer, result.sources,
-                             verification["is_faithful"])
-        return result

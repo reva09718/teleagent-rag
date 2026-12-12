@@ -77,7 +77,7 @@ def save_router(model: NNRouter, path: str):
 
 def load_router(model: NNRouter, path: str) -> NNRouter:
     """Load trained router model."""
-    model.load_state_dict(torch.load(path, weights_only=True))
+    model.load_state_dict(torch.load(path, map_location="cpu", weights_only=True))
     model.eval()
     print(f"[*] Router loaded from {path}")
     return model

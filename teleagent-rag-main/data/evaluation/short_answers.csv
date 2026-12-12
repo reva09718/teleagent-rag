@@ -1,0 +1,26 @@
+id,question,expected,source,metadata_row,anchor
+Q01,In NR RRC_CONNECTED where is the UE AS context stored?,Both the NG-RAN and the UE,38.300 7.2,6761,The UE AS context is stored in NG-RAN and the UE
+Q02,For NR reconfiguration with sync on the MCG without sl-PathSwitchConfig which timer is started for the SpCell?,T304,38.331 5.3.5.5.2,10878,start timer T304 for the corresponding SpCell
+Q03,Which two gNB components does F1-C connect?,gNB-CU-CP and gNB-DU,38.401 3.1,17284,F1-C interface connected with the gNB-DU
+Q04,How many OFDM symbols does an NR SS/PBCH block occupy?,4,38.211 7.4.3.1,586,an SS/PBCH block consists of 4 OFDM symbols
+Q05,Which two procedures can the network reject using RRCReject?,RRC connection establishment and resumption,38.331 6.2.2,12467,reject an RRC connection establishment or an RRC connection resumption
+Q06,What are the three data transfer modes of NR RLC?,TM and UM and AM,38.322 4.2.1,10087,Transparent Mode (TM)
+Q07,What does t-Reassembly detect in NR RLC?,Loss of RLC PDUs at a lower layer,38.322 7.3,10261,detect loss of RLC PDUs at lower layer
+Q08,Which NGAP procedure runs first once the TNL association is operational?,NG Setup,38.413 8.7.1.1,18808,first NGAP procedure triggered after the TNL association
+Q09,Which two types of nodes exchange data in the NG Setup procedure?,NG-RAN node and AMF,38.413 8.7.1.1,18808,the NG-RAN node and the AMF
+Q10,What is exchanged during Xn Setup between two NG-RAN nodes?,Application level configuration data for Xn-C interoperability,38.423 8.4.1.1,21986,exchange application level configuration data
+Q11,In NR which sublayer offers logical channels to RLC?,MAC,38.300 6.1,6673,The MAC sublayer offers to the RLC sublayer logical channels
+Q12,Which NR sublayer offers radio bearers to SDAP?,PDCP,38.300 6.1,6673,The PDCP sublayer offers to the SDAP sublayer radio bearers
+Q13,Which NR RRC message confirms successful RRC connection establishment?,RRCSetupComplete,38.331 6.2.2,12544,RRCSetupComplete message is used to confirm
+Q14,Can an NR RRCRelease command the suspension of an RRC connection?,Yes,38.331 6.2.2,12472,or the suspension of the RRC connection
+Q15,Which interface links the gNB-CU-CP with the gNB-CU-UP?,E1,38.401 3.1,17284,gNB-CU-CP terminates the E1 interface connected with the gNB-CU-UP
+Q16,In a split gNB which unit hosts the RLC MAC and PHY layers?,gNB-DU,38.401 3.1,17284,gNB Distributed Unit (gNB-DU): a logical node hosting RLC
+Q17,Which identifier uniquely identifies a UE over NG within the AMF?,AMF UE NGAP ID,38.401 6.2.1,17355,An AMF UE NGAP ID shall be allocated
+Q18,In NR which RNTI identifies the random access response in the downlink?,RA-RNTI,38.300 8.1,6813,RA-RNTI: identification of the Random Access Response
+Q19,What is the width of an SS/PBCH block in subcarriers?,240 contiguous subcarriers,38.211 7.4.3.1,586,240 contiguous subcarriers
+Q20,In SCI format 2-C how many bits are allocated to the Destination ID?,16 bits,38.212 8.4.1.3,2029,Destination ID - 16 bits
+Q21,Can SCI format 2-C be used for broadcast or only for unicast?,Unicast only,38.212 8.4.1.3,2029,SCI format 2-C can be used only for unicast
+Q22,Does TS 38.300 support segmentation of RRC messages in both uplink and downlink?,Yes both directions,38.300 7.10,6810,Segmentation is supported in both uplink and downlink
+Q23,Which timer stops an AM RLC receiver from sending a STATUS PDU too frequently?,t-StatusProhibit,38.322 7.3,10261,t-StatusProhibit This timer is used by the receiving side
+Q24,In RRC_CONNECTED who controls UE mobility?,The network,38.300 7.2,6761,Network controlled mobility including measurements
+Q25,In NR sidelink Mode 2 what does UE-B use the resource information from UE-A for during inter-UE coordination?,Resource selection or reselection,38.300 16.9.8,7747,UE-B then uses for resource (re)selection

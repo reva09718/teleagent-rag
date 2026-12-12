@@ -27,7 +27,7 @@ Built to run **fully locally on a consumer laptop GPU** (tested on RTX 4050, 6 G
 | Feature | How it works |
 |---|---|
 | **LangGraph pipeline** | Query → Retrieval → Generation → Verification, with an optional follow-up planner and a diagnostic branch |
-| **Self-correction loop** | Revise contradicted claims against the available evidence or retrieve more for unsupported claims. The default is three total drafts. |
+| **Self-correction loop** | The default similarity check can trigger another draft. Optional NLI can request a revision for contradictions. The limit is three drafts. |
 | **Adaptive retrieval** | Weak reranker scores can trigger a broader search. That retry and an optional targeted follow-up share one extra search before the first draft. |
 | **Hybrid retrieval** | Fuse full-corpus FAISS and BM25 rankings with RRF. A confident router can fill five of the 20 reranker slots after the top 15 are selected. |
 | **Anomaly detection** | Semantic alarm matching against 24-pattern O-RAN alarm KB + SpotLight real KPI data (MobiCom 2024) with KPI-to-text bridge |
@@ -70,7 +70,7 @@ python -m src.teleagent_rag.cli --kpi data/oran_alarms/spotlight_sample/radio.cs
 python -m src.teleagent_rag.cli --anomaly "Handover failure rate exceeds 5%, T304 timer expiring"
 
 # 6. Run TeleQnA MCQ benchmark (with no-RAG baseline)
-python -m src.teleagent_rag.cli --mcq --n 150 --baseline
+python -m src.teleagent_rag.evaluation.paired paired
 
 # 7. Run retrieval benchmark (MRR / Top-k)
 python -m src.teleagent_rag.evaluation.retrieval_benchmark --n 60
@@ -85,14 +85,14 @@ The trained NN Router, LoRA adapter, and prebuilt FAISS index are committed —
 only the base models are fetched from HuggingFace on first run.
 
 ```bash
-git clone https://github.com/THARUN-KUMAR-T/teleagent-rag.git
-cd teleagent-rag
+git clone --branch teleagent-rag-upgrades https://github.com/reva09718/teleagent-rag.git
+cd teleagent-rag/teleagent-rag-main
 pip install -r requirements.txt && pip install -e .
 python -m src.teleagent_rag.model_loader
 python -m src.teleagent_rag.cli --query "What is RRC Reconfiguration?"
 python -m src.teleagent_rag.cli --anomaly "Handover failure rate exceeds 5%, T304 timer expiring"
 python -m src.teleagent_rag.cli --kpi data/oran_alarms/spotlight_sample/radio.csv
-python -m src.teleagent_rag.cli --mcq --n 150 --baseline
+python -m src.teleagent_rag.evaluation.paired paired
 python -m src.teleagent_rag.evaluation.retrieval_benchmark --n 60
 python -m src.teleagent_rag.cli --ui
 ```
@@ -113,114 +113,86 @@ model downloads, so models are only downloaded once. Subsequent starts are fast.
 
 ## Results
 
-All numbers measured locally on RTX 4050 (6 GB), fixed-seed samples.
-Benchmark scripts included for full reproduction.
+### Paired TeleQnA pilot
 
-### KPI Summary
+Retrieval helped on six questions and hurt on seven. On the 11 questions with
+confirmed evidence, it helped on two and hurt on three. This small pilot
+does not establish an accuracy gain. One miss came from retrieving the wrong
+bit value, another from cutting off the right passage, and one from a reply
+without an option number.
 
-| KPI | Target | Achieved | Status |
-|-----|--------|----------|--------|
-| Mean Reciprocal Rank (MRR) | >75% | 77.1% | Met |
-| Top-5 Accuracy | >85% | 85.0% | Met |
-| Faithfulness (in-domain) | >90% | 92.6% | Met |
-| MCQ Accuracy (TeleQnA) | >80% | 66.0% | See analysis below |
+| Sample | RAG | Closed-book | RAG alone correct | Closed-book alone correct |
+|---|---:|---:|---:|---:|
+| Random 50 | 33/50 (66.0%) | 34/50 (68.0%) | 4 | 5 |
+| All 58 including eight targeted additions | 39/58 (67.2%) | 40/58 (69.0%) | 6 | 7 |
+| Standards specifications category | 12/18 (66.7%) | 12/18 (66.7%) | 4 | 4 |
+| Confirmed in the indexed specs | 8/11 (72.7%) | 9/11 (81.8%) | 2 | 3 |
 
-### Retrieval Quality (RAN Q&A)
+The rows overlap. Scope was assigned from [reference passages](data/evaluation/scope.csv)
+before inference. The category includes questions beyond the indexed NR specs.
+The same 4-bit Tele-Llama 3B and LoRA answered both ways with greedy decoding.
+This paired MCQ test isolates adding context and excludes the answer-verification loop.
+The [raw results](data/results/pilot/paired.json) include predictions and retrieved metadata rows.
 
-| Metric | Value | Notes |
-|---|---|---|
-| **Faithfulness** (in-domain) | **0.86–1.00** | Claim-level grounding; every claim cites a 3GPP section |
-| **Retrieval MRR** | **0.771** | Synthetic-question IR eval on 12 indexed specs |
-| **Retrieval Top-5** | **85.0%** | Correct section in top-5 |
-| **Retrieval Top-1** | **71.7%** | Correct section at rank 1 |
-| **NN Router accuracy** | **76.5%** | On 10,000 real TeleQnA queries |
+The LoRA adapter was trained on closed-book MCQs, so added context may have hurt performance, especially when retrieval supplied misleading evidence such as the rule for bit 0 on a question about bit 1.
 
-### MCQ Accuracy (TeleQnA Benchmark — 150 questions)
+### Independent short-answer checks
 
-| Metric | Value | Notes |
-|---|---|---|
-| RAG accuracy | **66.0%** | Adaptive gate fires on ~13% (in-scope questions only) |
-| No-RAG baseline | **68.0%** | Closed-book baseline |
-| With LoRA adapter | **66.0%** | QLoRA fine-tuned on TeleQnA (2 epochs, 8K examples) |
-| MCQ latency | **~1.7 s** | Short structured answer |
-| Open-ended Q&A latency | **~5–15 s** | Down from 54 s before optimization |
-| Peak VRAM | **~5 GB** | Fits 6 GB laptop GPU |
+On [25 AI-curated questions](data/evaluation/short_answers.csv), **12/25** answers were
+correct, **5/25** had valid citation numbers, **1/25** had support in the
+cited source previews, and **1/25** passed both checks. BGE similarity accepted all 25 final drafts, including the incorrect RRCRelease answer.
+These are AI-reviewed pilot judgments pending expert review. The runtime BGE score
+was excluded from grading. Review the [answers](data/results/pilot/short_answers.json)
+and [individual judgments](data/results/pilot/grades.csv).
 
-### Why 66% MCQ Is a Strong Result for a 3B Model on a 6 GB GPU
+### Laptop latency
 
-TeleQnA contains 10,000 multiple-choice questions spanning the **entire
-telecom domain** — research papers, lexicon, standards overviews, and
-specifications. Our knowledge base covers **12 3GPP Rel-17 RAN
-specifications** — the RAN protocol stack only.
+| Workload | n | p50 | p95 |
+|---|---:|---:|---:|
+| Closed-book MCQ | 58 | 0.77 s | 0.90 s |
+| Hybrid MCQ including retrieval | 58 | 2.02 s | 2.16 s |
+| Short-answer LangGraph queries including retries | 25 | 27.63 s | 43.19 s |
 
-TeleQnA's question breakdown by category:
+RTX 4050 Laptop GPU (6 GB), 4-bit NF4 generation with the local LoRA, CUDA BGE
+reranker, CPU BGE embeddings and four PyTorch CPU threads. Times exclude model
+and index loading. Short answers use similarity verification, no conversation
+context and up to three drafts. An earlier interactive session shared the GPU for most of the MCQs and was closed before the short-answer run.
 
-| Category | Share | In Our KB? | Example |
-|----------|-------|------------|---------|
-| Research publications | 43% | No | "What is the diversity gain for the Alamouti scheme?" |
-| Research overview | 22% | Partially | "What is the typical coverage range of LPWANs?" |
-| Standards specifications | 21% | Yes | "What is the purpose of RRC Reconfiguration?" |
-| Standards overview | 9% | Partially | "What is the mission of the O-RAN Alliance?" |
-| Lexicon | 5% | No | "What does GERAN stand for?" |
+```bash
+python -m src.teleagent_rag.evaluation.paired both
+python -m src.teleagent_rag.evaluation.grade data/results/pilot/short_answers.json data/results/pilot/grades.csv
+```
 
-**43% of TeleQnA questions are about academic research papers** — no 3GPP
-specification contains the answer to "What is the diversity gain for the
-Alamouti scheme?" or "What scattering mechanism attenuates FSO beams?"
-Our knowledge base was never designed to answer these, and no amount of
-retrieval can find answers that don't exist in the indexed documents.
+See the [evaluation protocol](docs/evaluation.md) for sample selection, prompt limits,
+failure analysis, grading instructions and how to reproduce the results.
 
-Yet our 3B model in 4-bit quantization, running on a consumer laptop GPU,
-still achieves **66% accuracy** — 2.6x above the random baseline (25%) —
-by combining:
-- **LoRA fine-tuning** on TeleQnA (+10.7% over base model: 55.3% to 66.0%)
-- **Adaptive RAG gating** (only injects 3GPP context when retrieval is
-  relevant; falls back to parametric knowledge for out-of-domain questions)
-- **Telecom-specialized LLM** (Llama-3.2-3B-Tele-it, pretrained on a
-  telecom corpus by AliMaatouk et al., Yale University)
+### Historical runs
 
-For context:
+- [Legacy gated MCQ](data/results/mcq_benchmark.json) scored 13/20 with gating and 14/20 closed-book. Only two questions received context.
+- [Earlier open-ended RRC benchmark](data/results/benchmark.json) recorded five queries averaging 82.98 s, with p50 of 67.93 s and p95 of 132.55 s. Its similarity scores cannot establish answer correctness.
+- [Synthetic retrieval](data/results/retrieval_benchmark.json) measured MRR 0.771 and 85% top-five hits on 60 questions generated from indexed chunks. This measures retrieval on that synthetic sample only.
 
-| Model | Params | Quantization | GPU Required | TeleQnA Accuracy |
-|-------|--------|-------------|--------------|------------------|
-| GPT-4 | ~1.8T | None (cloud) | Cloud API | ~85-90% |
-| Llama-3-8B-Tele-it | 8B | fp16 | 16+ GB VRAM | ~72-78% (estimated) |
-| **Our system** | **3B** | **4-bit NF4** | **6 GB laptop** | **66%** |
-| Random baseline (4 options) | — | — | — | 25% |
+### Knowledge base and alarms
 
-We run at **1/600th the parameters of GPT-4** on a consumer laptop GPU
-and achieve 66% accuracy. For in-scope RAN queries where our 3GPP
-knowledge base contains the answer, retrieval achieves **MRR 0.771**,
-**Top-5 85.0%**, and **faithfulness 92.6%** — all meeting or exceeding
-the Phase 1 targets.
+The prebuilt index contains 24,892 chunks from 12 Rel-17 specifications.
 
-The remaining gap to 80% is primarily due to the 43% of questions about
-research papers outside our KB scope. A broader KB (3GPP Rel-16/18, O-RAN
-WG docs) and a larger model (8B) would close this gap — at the cost of
-requiring 16+ GB VRAM and losing the laptop-deployable advantage.
+| Specs | Subject | Chunks |
+|---|---|---:|
+| TS 38.331 | RRC | 6,743 |
+| TS 38.300 | NR overview | 1,741 |
+| TS 38.211–214 | Physical layer | 6,440 |
+| TS 38.321–323 | MAC, RLC and PDCP | 2,353 |
+| TS 38.401/413/423 | NG-RAN architecture, NGAP and XnAP | 7,615 |
 
-### Knowledge Base
-
-| Spec Series | Content | Chunks |
-|---|---|---|
-| TS 38.331 | RRC procedures, handover, reconfiguration | ~8,000 |
-| TS 38.300 | NR overall architecture, beam management | ~2,000 |
-| TS 38.211–214 | Physical layer (channels, coding, procedures) | ~6,000 |
-| TS 38.321–323 | MAC, RLC, PDCP | ~4,000 |
-| TS 38.401/413/423 | NG-RAN architecture, NGAP, XnAP | ~4,000 |
-| **Total** | **12 Rel-17 NR/RAN specs** | **24,286 chunks** |
-
-### Anomaly Detection (O-RAN)
-
-| Metric | Value | Notes |
-|---|---|---|
-| Alarm KB patterns | 24 | 20 telecom alarm + 4 SpotLight O-RAN specific |
-| Anomaly match accuracy | 91.6% | Cosine similarity on handover failure alarm |
-| KPI windows detected | 36 | From SpotLight radio.csv sample data |
-| Data source | SpotLight (MobiCom 2024) | Real O-RAN KPIs from Microsoft 5G testbed |
+Alarm matching compares input text with 24 patterns. A cosine score for one
+alarm describes similarity. Detection precision and recall on labeled SpotLight
+windows remain unmeasured here.
 
 ---
 
 ## Architecture
+
+For ordinary questions, a top reranker score below 0.50 triggers one broader search. The generator may still receive weak evidence. A targeted follow-up shares the same extra search. Exact glossary hits bypass generation.
 
 NLI mode loads its pretrained verifier on CPU. The weights are
 downloaded on first use when absent from the local cache. Set
@@ -231,7 +203,7 @@ User Query
     │
     ▼
 ┌─────────────┐
-│  Query Agent │  Intent detection · terminology expansion · sub-query decomposition
+│  Query Agent │  Intent detection and terminology expansion
 └──────┬──────┘
        ▼
 ┌──────────────────┐
@@ -267,10 +239,10 @@ Detailed architecture: [docs/architecture.md](docs/architecture.md)
 | Model | Params | Source | License | Role |
 |-------|-------|--------|---------|------|
 | Llama-3.2-3B-Tele-it | 3B | [HuggingFace](https://huggingface.co/AliMaatouk/Llama-3.2-3B-Tele-it) | Apache 2.0 | Generation (4-bit NF4, ~2.3 GB) |
-| TeleQnA LoRA adapter | 9M trainable | [HuggingFace](https://huggingface.co/fried333/teleagent-rag-lora-adapter) / `data/models/lora_adapter/` | Apache 2.0 | MCQ fine-tuning (2 epochs, +10.7%) |
+| TeleQnA LoRA adapter | 9M trainable | [HuggingFace](https://huggingface.co/fried333/teleagent-rag-lora-adapter) / `data/models/lora_adapter/` | Apache 2.0 | MCQ fine-tuning |
 | BGE-Large-en-v1.5 | 335M | [HuggingFace](https://huggingface.co/BAAI/bge-large-en-v1.5) | MIT | Embeddings (1024-dim) |
 | BGE-Reranker-v2-m3 | 560M | [HuggingFace](https://huggingface.co/BAAI/bge-reranker-v2-m3) | MIT | Re-ranking + claim grounding |
-| NN Router (custom) | ~1M | [HuggingFace](https://huggingface.co/fried333/teleagent-rag-nn-router) / `data/models/nn_router.pt` | Apache 2.0 | Query→category routing + filtering |
+| NN Router (custom) | ~1M | [HuggingFace](https://huggingface.co/fried333/teleagent-rag-nn-router) / `data/models/nn_router.pt` | Apache 2.0 | Category-aware shortlisting |
 
 ### Models Published
 | Model | HuggingFace Link | License |
@@ -307,7 +279,7 @@ teleagent-rag/
 ├── src/teleagent_rag/
 │   ├── agents/
 │   │   ├── query_agent.py          # Intent parsing + telecom terminology expansion
-│   │   ├── retrieval_agent.py      # FAISS + NN Router filtering + BGE-Reranker
+│   │   ├── retrieval_agent.py      # FAISS + BM25 + RRF + 15+5 shortlist + BGE reranking
 │   │   ├── generation_agent.py     # 4-bit Tele-LLM + intent-specific prompts + MCQ mode
 │   │   ├── verification_agent.py   # Deterministic claim-level faithfulness grounding
 │   │   └── anomaly_agent.py        # Semantic alarm matching + RCA for O-RAN anomaly detection
@@ -323,6 +295,8 @@ teleagent-rag/
 │   │   ├── nn_router.py            # MLP classifier (1024→256→4)
 │   │   └── train_router.py         # Router training pipeline
 │   ├── evaluation/
+│   │   ├── paired.py               # Paired MCQs and short-answer pilot
+│   │   ├── grade.py                # Summarize independent grades
 │   │   ├── mcq_benchmark.py        # TeleQnA MCQ accuracy + no-RAG baseline
 │   │   ├── retrieval_benchmark.py  # MRR / Top-k / Recall via synthetic testbed
 │   │   └── benchmark_full.py       # Full pipeline benchmark (20 queries)
@@ -337,7 +311,7 @@ teleagent-rag/
 ├── configs/default.yaml            # All configurable parameters
 ├── data/
 │   ├── 3gpp_docs/                  # 12 Rel-17 3GPP spec PDFs + all_chunks.json
-│   ├── faiss_indexes/              # Prebuilt FAISS index (24,286 vectors)
+│   ├── faiss_indexes/              # Prebuilt FAISS index (24,892 vectors)
 │   ├── TeleQnA/extracted/          # 10,000 parsed MCQ questions
 │   ├── models/                     # NN Router + LoRA adapter (in repo)
 │   ├── oran_alarms/                # 24-pattern alarm KB + SpotLight O-RAN sample data
@@ -378,11 +352,9 @@ Full story in [docs/ax.md](docs/ax.md). Highlights:
 
 **What worked:**
 - 4-bit NF4 quantization: 3B model fits in ~2.3 GB on GPU
-- Moving reranker to GPU, embedder to CPU: latency 54 s → 5–15 s
-- Deterministic claim-level grounding: sub-second, reproducible faithfulness (92.6%)
-- NN Router category filtering: MRR 0.52 → 0.77, Top-5 66% → 85%
-- Adaptive retrieval gating: RAG helps where it can, stays out where it can't
-- LoRA fine-tuning on TeleQnA: +10.7% MCQ accuracy (55.3% → 66.0%)
+- The GPU reranker shares the laptop GPU with the generator. BGE embeddings run on CPU.
+- Weak reranker scores below 0.50 can trigger a broader search. The planner shares this single extra search. Weak evidence can still reach generation.
+- The 15+5 router policy preserves the first 15 hybrid results across categories.
 - Anomaly detection with SpotLight O-RAN dataset: 24-pattern alarm KB + KPI-to-text bridge
 - Intent-aware prompts: RCA, configuration, comparison queries get tailored prompts
 - Conversation memory: multi-turn context for follow-up questions

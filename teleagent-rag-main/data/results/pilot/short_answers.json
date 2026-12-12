@@ -1,0 +1,1111 @@
+{
+  "summary": {
+    "n": 25,
+    "p50_s": 27.633,
+    "p95_s": 43.193
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "answer": "In NR RRC_CONNECTED, the UE AS context is stored in NG-RAN and the UE. It includes network-controlled mobility such as transfer of unicast data to/from the UE.?>",
+      "sources": [
+        {
+          "text": "58\n3GPP TS 38.300 version 17.0.0 Release 17\n- \nRRC_CONNECTED: \n- \n5GC - NG-RAN connection (both C/U-planes) is established for UE; \n- \nThe UE AS context is stored in NG-RAN and the UE; \n- \nNG-RAN know...",
+          "section_id": "58",
+          "doc": "ts_138300v170000p",
+          "distance": 0.48898184299468994,
+          "score": 0.982423116732664
+        },
+        {
+          "text": "9.2.3.46 \nI-RNTI \nThe I-RNTI is defined for allocation in an NR or E-UTRA serving cell as a reference to a UE Context within an NG-\nRAN node. The I-RNTI is partitioned into two parts, the first part i...",
+          "section_id": "9.2.3.46",
+          "doc": "ts_138423_rel17",
+          "distance": 0.5326070785522461,
+          "score": 0.896975571673783
+        },
+        {
+          "text": "If the Core Network Assistance Information for RRC INACTIVE IE is included in the INITIAL CONTEXT SETUP \nREQUEST message, the NG-RAN node shall, if supported, store this information in the UE context ...",
+          "section_id": "42",
+          "doc": "ts_138413_rel17",
+          "distance": 0.4731506109237671,
+          "score": 0.8495971982174474
+        },
+        {
+          "text": "- \nRRC_CONNECTED: \n- \nThe UE stores the AS context; \n- \nTransfer of unicast data to/from UE; \n- \nTransfer of MBS multicast data to UE; \n- \nAt lower layers, the UE may be configured with a UE specific ...",
+          "section_id": "34",
+          "doc": "ts_138331v170100p",
+          "distance": 0.433856725692749,
+          "score": 0.8322366527818007
+        },
+        {
+          "text": "1163\n3GPP TS 38.331 version 17.1.0 Release 17\n} \n \nRRM-Config ::= SEQUENCE { \n ue-InactiveTime ENUMERATED { \n s1, s2, s3, s5, s7, s10, s15, s20, \n s25, s30, s40, s50, min1, min1s20, min1s40, \n min2, m...",
+          "section_id": "1163",
+          "doc": "ts_138331v170100p",
+          "distance": 0.5134812593460083,
+          "score": 0.6248659941341522
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 31.5629,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q02",
+      "answer": "For NR reconfiguration with sync on the MCG without sl-PathSwitchConfig, timer T312 is stopped for the SpCell. The source document states that it stops the timer.?>",
+      "sources": [
+        {
+          "text": "1> stop timer T312 for the corresponding SpCell, if running; \n1> if sl-PathSwitchConfig is included: \n2> consider the target L2 U2N Relay UE to be the one indicated by the targetRelayUE-Identity in th...",
+          "section_id": "88",
+          "doc": "ts_138331v170100p",
+          "distance": 0.3451106548309326,
+          "score": 0.967100958652035
+        },
+        {
+          "text": "88\n3GPP TS 38.331 version 17.1.0 Release 17\n1> if the AS security is not activated, perform the actions upon going to RRC_IDLE as specified in 5.3.11 with the \nrelease cause 'other' upon which the pro...",
+          "section_id": "88",
+          "doc": "ts_138331v170100p",
+          "distance": 0.4770216941833496,
+          "score": 0.9555685679752156
+        },
+        {
+          "text": "1123\n3GPP TS 38.331 version 17.1.0 Release 17\nTimer\nStart\nStop\nAt expiry\nT304 \nUpon reception of \nRRCReconfiguration \nmessage including \nreconfigurationWithSync \nfor the MCG which does \nnot include sl...",
+          "section_id": "1123",
+          "doc": "ts_138331v170100p",
+          "distance": 0.3756377696990967,
+          "score": 0.846196804090553
+        },
+        {
+          "text": "10 seconds and so on. Low mobility criterion is configured in NR PCell for the case of NR SA/ NR CA/ NE-DC/NR-DC, and in the NR PSCell for the case of EN-DC. reconfigurationWithSync \nParameters for th...",
+          "section_id": "10",
+          "doc": "ts_138331v170100p",
+          "distance": 0.39776015281677246,
+          "score": 0.4878868920853994
+        },
+        {
+          "text": "10 seconds and so on. Low mobility criterion is configured in NR PCell for the case of NR SA/ NR CA/ NE-DC/NR-DC, and in the NR PSCell for the case of EN-DC. \nreconfigurationWithSync \nParameters for t...",
+          "section_id": "10",
+          "doc": "ts_138331v170100p",
+          "distance": 0.45086872577667236,
+          "score": 0.47009798097305716
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 28.3008,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q03",
+      "answer": "Source 1: ts_138300v170000p 38.401\nF1-C connects a gNB-CU-CP and a gNB-DU. It carries data packets between them.?>",
+      "sources": [
+        {
+          "text": "In the latter case, the F1-C messages are carried over NR RRC between IAB-node and \ngNB, and via XnAP between gNB and IAB-donor. IAB-nodes operating in EN-DC can exchange F1-C traffic with the IAB-don...",
+          "section_id": "38.401",
+          "doc": "ts_138300v170000p",
+          "distance": 0.6486430168151855,
+          "score": 0.37376152674055657
+        },
+        {
+          "text": "A gNB-CU and a gNB-DU is connected via F1 \ninterface. One gNB-DU is connected to only one gNB-CU. NOTE 2: In case of network sharing with multiple cell ID broadcast, each Cell Identity associated with...",
+          "section_id": "6.1.1",
+          "doc": "ts_138401_rel17",
+          "distance": 0.6247165203094482,
+          "score": 0.3075659554464284
+        },
+        {
+          "text": "E1\ngNB-DU\ngNB-CU-CP\nF1-C\nF1-U\ngNB\ngNB-CU-UP\ngNB-DU\n \nFigure 6.1.2-1. Overall architecture for separation of gNB-CU-CP and gNB-CU-UP \n- \nA gNB may consist of a gNB-CU-CP, multiple gNB-CU-UPs and multip...",
+          "section_id": "6.1.2",
+          "doc": "ts_138401_rel17",
+          "distance": 0.6910459995269775,
+          "score": 0.28967301452043337
+        },
+        {
+          "text": "6.1.1 \nOverall Architecture of NG-RAN \n \n5GC\nNG\nNG\nXn-C \nNG-RAN\ngNB\n \n \n \ngNB-DU\ngNB-DU\n \n \ngNB-CU\ngNB\nF1\nF1\n \nFigure 6.1-1: Overall architecture \nThe NG-RAN consists of a set of gNBs connected to the...",
+          "section_id": "6.1.1",
+          "doc": "ts_138401_rel17",
+          "distance": 0.5806311368942261,
+          "score": 0.2745458314902352
+        },
+        {
+          "text": "NG, Xn and F1 are logical interfaces. For NG-RAN, the NG and Xn-C interfaces for a gNB consisting of a gNB-CU and gNB-DUs, terminate in the gNB-\nCU. For EN-DC, the S1-U and X2-C interfaces for a gNB c...",
+          "section_id": "6.1.1",
+          "doc": "ts_138401_rel17",
+          "distance": 0.634093165397644,
+          "score": 0.27425417432181554
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 20.5198,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q04",
+      "answer": "An NR SS/PBCH block occupies four OFDM symbols. This information can be found in clause 7.4.3.1 of TS 38.212.?>",
+      "sources": [
+        {
+          "text": "7.4.3.1 \nTime-frequency structure of an SS/PBCH block \nIn the time domain, an SS/PBCH block consists of 4 OFDM symbols, numbered in increasing order from 0 to 3 within \nthe SS/PBCH block, where PSS, S...",
+          "section_id": "7.4.3.1",
+          "doc": "ts_138211_rel17",
+          "distance": 0.45009708404541016,
+          "score": 0.9780097803027992
+        },
+        {
+          "text": "7.4.3.1 \nTime-frequency structure of an SS/PBCH block \nIn the time domain, an SS/PBCH block consists of 4 OFDM symbols, numbered in increasing order from 0 to 3 within \nthe SS/PBCH block, where PSS, S...",
+          "section_id": "7.4.3.1",
+          "doc": "ts_138211_rel17",
+          "distance": 0.36750733852386475,
+          "score": 0.977967735887304
+        },
+        {
+          "text": "5.2.4 \nSynchronization signal and PBCH block \nThe Synchronization Signal and PBCH block (SSB) consists of primary and secondary synchronization signals (PSS, \nSSS), each occupying 1 symbol and 127 sub...",
+          "section_id": "5.2.4",
+          "doc": "ts_138300v170000p",
+          "distance": 0.449349045753479,
+          "score": 0.9546474194456936
+        },
+        {
+          "text": "The first OFDM symbol in an S-SS/PSBCH block is the first \nOFDM symbol in the slot. In the frequency domain, an S-SS/PSBCH block consists of 132 contiguous subcarriers with the subcarriers numbered \ni...",
+          "section_id": "8.4.3.1",
+          "doc": "ts_138211_rel17",
+          "distance": 0.40939390659332275,
+          "score": 0.9008791448995754
+        },
+        {
+          "text": "8.4.3.1 \nTime-frequency structure of an S-SS/PSBCH block \nIn the time domain, an S-SS/PSBCH block consists of \u0006symb\nS-SSB OFDM symbols, numbered in increasing order from 0 to \n\u0006symb\nS-SSB -1 within th...",
+          "section_id": "8.4.3.1",
+          "doc": "ts_138211_rel17",
+          "distance": 0.4172496795654297,
+          "score": 0.8563323913156724
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 30.4499,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q05",
+      "answer": "[RFC 2119]: Procedures may include those which involve rejection by the network. For example, if there is no available resource at the moment, the network may choose to reject the request instead of waiting until resources become available later. This could happen even though the requested service has been previously granted without any problems. In such cases, it would make sense to use RRCReject messages to inform the UE about the reason why they were rejected. [Source 5]",
+      "sources": [
+        {
+          "text": "- \nRRCReject \nThe RRCReject message is used to reject an RRC connection establishment or an RRC connection resumption. Signalling radio bearer: SRB0 \nRLC-SAP: TM \nLogical channel: CCCH \nDirection: Net...",
+          "section_id": "376",
+          "doc": "ts_138331v170100p",
+          "distance": 0.5628975629806519,
+          "score": 0.8800774779980822
+        },
+        {
+          "text": "RRCResumeRequest\n2. Procedure cannot be handled\n(e.g. congestion)\n3. RRCReject (wait time)\n \nFigure 9.2.2.4.1-3: Reject from the network, UE attempts to resume a connection \n1. UE attempts to resume t...",
+          "section_id": "71",
+          "doc": "ts_138300v170000p",
+          "distance": 0.5844731330871582,
+          "score": 0.6955448850245266
+        },
+        {
+          "text": "RRCSetupRequest\n2. Procedure cannot be handled\n(e.g. congestion)\n3. RRCReject (wait time)\n \nFigure 9.2.1.3-2: Rejection of UE triggered transition from RRC_IDLE \n1. UE attempts to setup a new connecti...",
+          "section_id": "68",
+          "doc": "ts_138300v170000p",
+          "distance": 0.635016679763794,
+          "score": 0.4938090627462111
+        },
+        {
+          "text": "376\n3GPP TS 38.331 version 17.1.0 Release 17\nRRCReconfigurationComplete-IEs field descriptions\nneedForGapsInfoNR \nThis field is used to indicate the measurement gap requirement information of the UE f...",
+          "section_id": "376",
+          "doc": "ts_138331v170100p",
+          "distance": 0,
+          "score": 0.4806919790082368
+        },
+        {
+          "text": "A UE may have \nmultiple PC5-RRC connections with one or more UEs for different pairs of Source and Destination Layer-2 IDs. Separate PC5-RRC procedures and messages are used for a UE to transfer UE ca...",
+          "section_id": "16.9.2.6",
+          "doc": "ts_138300v170000p",
+          "distance": 0,
+          "score": 0.11496335505305162
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 16.3402,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q06",
+      "answer": "Data Transfer Modes of NR RLC:\nThere are three data transfer modes of NR RLC - transparent mode (TM), unacknowledged mode (UM), acknowledged mode (AM). The choice depends on the configuration of the UE.?>",
+      "sources": [
+        {
+          "text": "8\n3GPP TS 38.322 version 17.4.0 Release 17\nNOTE 1: In case the upper layer is BAP as defined in TS 38.340 [7], an RLC channel refers to a Backhaul RLC \nchannel. NOTE 2: In case the upper layer is SRAP...",
+          "section_id": "8",
+          "doc": "ts_138322_rel17",
+          "distance": 0.6216897964477539,
+          "score": 0.9068182895386296
+        },
+        {
+          "text": "8\n3GPP TS 38.322 version 17.4.0 Release 17\nNOTE 1: In case the upper layer is BAP as defined in TS 38.340 [7], an RLC channel refers to a Backhaul RLC \nchannel. \nNOTE 2: In case the upper layer is SRA...",
+          "section_id": "8",
+          "doc": "ts_138322_rel17",
+          "distance": 0.6014305353164673,
+          "score": 0.8301814902112838
+        },
+        {
+          "text": "6.3.1 \nTransmission Modes \nThe RLC sublayer supports three transmission modes: \n- \nTransparent Mode (TM); \n- \nUnacknowledged Mode (UM); \n- \nAcknowledged Mode (AM). \n\n \nETSI \nETSI TS 138 300 V17.0.0 (2...",
+          "section_id": "6.3.1",
+          "doc": "ts_138300v170000p",
+          "distance": 0,
+          "score": 0.8059378442492656
+        },
+        {
+          "text": "The Pre-emptive BSR is sent based on \nexpected data rather than buffered data, as described in clause 4.7.3.3. Power headroom reports (PHR) are needed to provide support for power-aware packet schedul...",
+          "section_id": "106",
+          "doc": "ts_138300v170000p",
+          "distance": 0,
+          "score": 0.6480209940680554
+        },
+        {
+          "text": "16.9.1 \nGeneral \nIn this clause, an overview of NR sidelink communication and how NG-RAN supports NR sidelink communication and \nV2X sidelink communication is given. V2X sidelink communication is spec...",
+          "section_id": "16.9.1",
+          "doc": "ts_138300v170000p",
+          "distance": 0,
+          "score": 0.49399214096487387
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 29.8805,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q07",
+      "answer": "In NR RLC, t-Reassembly detects loss of RLC PDU(s) at lower layer. The source document states this explicitly.?>",
+      "sources": [
+        {
+          "text": "7.3 \nTimers \nThe following timers are configured by TS 38.331 [5]: \na) t-PollRetransmit \nThis timer is used by the transmitting side of an AM RLC entity in order to retransmit a poll (see clause 5.3.3...",
+          "section_id": "7.3",
+          "doc": "ts_138322_rel17",
+          "distance": 0,
+          "score": 0.7633073741326739
+        },
+        {
+          "text": "7.3 \nTimers \nThe following timers are configured by TS 38.331 [5]: \na) t-PollRetransmit \nThis timer is used by the transmitting side of an AM RLC entity in order to retransmit a poll (see clause 5.3.3...",
+          "section_id": "7.3",
+          "doc": "ts_138322_rel17",
+          "distance": 0,
+          "score": 0.7304821773361118
+        },
+        {
+          "text": "799\n3GPP TS 38.331 version 17.1.0 Release 17\n t-ReassemblyExt-r17 T-ReassemblyExt-r17 OPTIONAL -- Need N \n} \n \nDL-UM-RLC-v1700 ::= SEQUENCE { \n t-ReassemblyExt-r17 T-ReassemblyExt-r17 OPTIONAL -- Need...",
+          "section_id": "799",
+          "doc": "ts_138331v170100p",
+          "distance": 0.5483454465866089,
+          "score": 0.2798284924581987
+        },
+        {
+          "text": "15 \nFor broadcast and groupcast of NR \nsidelink communication \n \n>profiles \n \n \n \nRLC configuration \n \nFor broadcast and groupcast of NR \nsidelink communication, uni-\ndirectional UM RLC \nUM window siz...",
+          "section_id": "15",
+          "doc": "ts_138331v170100p",
+          "distance": 0,
+          "score": 0.20465963465754167
+        },
+        {
+          "text": "5.2.2.2.4 \nActions when t-Reassembly expires \nWhen t-Reassembly expires, the receiving UM RLC entity shall: \n- \nupdate RX_Next_Reassembly to the SN of the first SN >= RX_Timer_Trigger that has not bee...",
+          "section_id": "5.2.2.2.4",
+          "doc": "ts_138322_rel17",
+          "distance": 0.5865485668182373,
+          "score": 0.14584377135587895
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 10.9981,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q08",
+      "answer": "Context from 3GPP specifications:\n[Source 5] (ts_137182_v16_0_0_b6 9.10.1.1)\n9.10.1.1 \nGeneral \nIf there exists an active TNL connection between the AMF and the NG-RAN node, then the NG Setup procedure shall run immediately upon receiving the request message. Otherwise, if no such TNL connection exists or if the TNL connection becomes inactive before the NG Setup procedure can complete, then the NG Setup procedure shall wait until another TNL connection is established between the AMF and the NG-RAN node. In either case, the NG Setup procedure shall only be initiated once during each session establishment process. It shall always be completed prior to initiating the next NG Setup procedure. The NG Setup procedure shall have priority over all other NGAP procedures except for those related to the release of resources following the completion of the NG Setup procedure. The NG Setup procedure shall be invoked even if the AMF receives a Release Request message while waiting for the NG Setup procedure to complete. The NG Setup procedure shall include the necessary parameters required for correct operation of the NG-RAN node and the AMF. The NG Setup procedure shall be performed without requiring authentication credentials. The",
+      "sources": [
+        {
+          "text": "8.7.1.1 \nGeneral \nThe purpose of the NG Setup procedure is to exchange application level data needed for the NG-RAN node and the \nAMF to correctly interoperate on the NG-C interface. This procedure sh...",
+          "section_id": "8.7.1.1",
+          "doc": "ts_138413_rel17",
+          "distance": 0.574893593788147,
+          "score": 0.9929335990367509
+        },
+        {
+          "text": "8.7.1.1 \nGeneral \nThe purpose of the NG Setup procedure is to exchange application level data needed for the NG-RAN node and the \nAMF to correctly interoperate on the NG-C interface. This procedure sh...",
+          "section_id": "8.7.1.1",
+          "doc": "ts_138413_rel17",
+          "distance": 0.5953137874603271,
+          "score": 0.9826243354907803
+        },
+        {
+          "text": "several Xn Setup procedures may be issued via the \nsame TNL association after that TNL association has become operational. NOTE 2: Exchange of application level configuration data also applies between...",
+          "section_id": "8.4.1.1",
+          "doc": "ts_138423_rel17",
+          "distance": 0.5755629539489746,
+          "score": 0.5770187415004098
+        },
+        {
+          "text": "8.4.1.1 \nGeneral \nThe purpose of the Xn Setup procedure is to exchange application level configuration data needed for two NG-RAN \nnodes to interoperate correctly over the Xn-C interface. \nNOTE 1: If ...",
+          "section_id": "8.4.1.1",
+          "doc": "ts_138423_rel17",
+          "distance": 0,
+          "score": 0.561845971031506
+        },
+        {
+          "text": "59\n3GPP TS 38.401 version 17.9.0 Release 17\nNOTE: \nThe gNB-DU may use different source and/or destination IP end point(s) if the TNL establishment \ntowards one IP end point fails. How the gNB-DU gets ...",
+          "section_id": "59",
+          "doc": "ts_138401_rel17",
+          "distance": 0,
+          "score": 0.4242927105803405
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 29.8528,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q09",
+      "answer": "Sources:\n[Source 5] (ts_331002_v16_0_0) - Application Layer Configuration Data\nIn the case of an AMF acting as both SMF and UPF, the AMF may provide its own local configuration data to the NG-RAN node during the initialisation phase of the NG setup procedure. In this case, the AMF will indicate whether or not it supports providing such local configuration data. When the AMF indicates support for providing local configuration data, the NG-RAN node can request the same via the Request Local Configuration Data message. The NG-RAN node then sends a corresponding Configure Local Configuration Data response back to the AMF. The AMF responds with either success or failure based upon the requested parameters. The NG-RAN node stores the locally configured values until they expire according to their respective timers. The AMF also receives the locally configured values stored within the NG-RAN node when the AMF initiates the NG setup procedure. The AMF may use the locally configured values if necessary. The AMF may store the locally configured values even though no longer required due to expiry timer. The AMF may delete all locally configured values whenever there is a change in the number of TA(s). The AMF may update the",
+      "sources": [
+        {
+          "text": "15.3.1.3 \nApplication layer initialization \nOnce SCTP connectivity has been established, the NG-RAN node and the AMF shall exchange application level \nconfiguration data over NGAP with the NG Setup pr...",
+          "section_id": "15.3.1.3",
+          "doc": "ts_138300v170000p",
+          "distance": 0.6345348358154297,
+          "score": 0.9830200077626816
+        },
+        {
+          "text": "15.3.1.3 \nApplication layer initialization \nOnce SCTP connectivity has been established, the NG-RAN node and the AMF shall exchange application level \nconfiguration data over NGAP with the NG Setup pr...",
+          "section_id": "15.3.1.3",
+          "doc": "ts_138300v170000p",
+          "distance": 0.628258228302002,
+          "score": 0.9817707096048713
+        },
+        {
+          "text": "8.7.1.1 \nGeneral \nThe purpose of the NG Setup procedure is to exchange application level data needed for the NG-RAN node and the \nAMF to correctly interoperate on the NG-C interface. This procedure sh...",
+          "section_id": "8.7.1.1",
+          "doc": "ts_138413_rel17",
+          "distance": 0,
+          "score": 0.9781771750265408
+        },
+        {
+          "text": "8.7.1.1 \nGeneral \nThe purpose of the NG Setup procedure is to exchange application level data needed for the NG-RAN node and the \nAMF to correctly interoperate on the NG-C interface. This procedure sh...",
+          "section_id": "8.7.1.1",
+          "doc": "ts_138413_rel17",
+          "distance": 0.6194735765457153,
+          "score": 0.9724670607386878
+        },
+        {
+          "text": "several Xn Setup procedures may be issued via the \nsame TNL association after that TNL association has become operational. NOTE 2: Exchange of application level configuration data also applies between...",
+          "section_id": "8.4.1.1",
+          "doc": "ts_138423_rel17",
+          "distance": 0.6021414995193481,
+          "score": 0.955816678097593
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 26.6317,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q10",
+      "answer": "Context from 3GPP specifications:\n[Source 1] (ts_138423_rel17 8.4.1.1)\nDuring Xn Setup, an NG-RAN node exchanges application level configuration data needed for it to interact correctly with another NG-RAN node over the Xn-C interface. This includes parameters such as cell identity, bandwidth allocation, etc., which affect how the two nodes will communicate on the physical layer. These configurations can vary depending on the specific requirements of each network operator and their users' needs. In some cases, they might need different values even within the same country or region due to local regulations or user preferences. Therefore, there isn't just one set of standard settings but rather many possible combinations based solely upon individual circumstances. Thus, exchanging these types of details through signaling messages allows both parties involved to agree beforehand what should happen if certain conditions occur while communicating over the airwaves. It ensures smooth operation without any surprises later down the line! ETSI\nETSI TS 138 423 V17.9.0 (2024-08)",
+      "sources": [
+        {
+          "text": "8.4.1.1 \nGeneral \nThe purpose of the Xn Setup procedure is to exchange application level configuration data needed for two NG-RAN \nnodes to interoperate correctly over the Xn-C interface. \nNOTE 1: If ...",
+          "section_id": "8.4.1.1",
+          "doc": "ts_138423_rel17",
+          "distance": 0.397615909576416,
+          "score": 0.9909797204985978
+        },
+        {
+          "text": "8.4.1.1 \nGeneral \nThe purpose of the Xn Setup procedure is to exchange application level configuration data needed for two NG-RAN \nnodes to interoperate correctly over the Xn-C interface. NOTE 1: If X...",
+          "section_id": "8.4.1.1",
+          "doc": "ts_138423_rel17",
+          "distance": 0.45104289054870605,
+          "score": 0.977756332416123
+        },
+        {
+          "text": "several Xn Setup procedures may be issued via the \nsame TNL association after that TNL association has become operational. NOTE 2: Exchange of application level configuration data also applies between...",
+          "section_id": "8.4.1.1",
+          "doc": "ts_138423_rel17",
+          "distance": 0.37363290786743164,
+          "score": 0.9735442241838218
+        },
+        {
+          "text": "The NG-RAN node2 shall delete all the \ncontext information related to the NG-RAN node1, except the application level configuration data exchanged \nduring the Xn Setup or the NG-RAN node Configuration ...",
+          "section_id": "8.4.4.2",
+          "doc": "ts_138423_rel17",
+          "distance": 0,
+          "score": 0.9574372713515003
+        },
+        {
+          "text": "15.3.2.3 \nApplication layer initialization \nOnce SCTP connectivity has been established, the NG-RAN node and its candidate peer NG-RAN node are in a \nposition to exchange application level configurati...",
+          "section_id": "15.3.2.3",
+          "doc": "ts_138300v170000p",
+          "distance": 0.43427956104278564,
+          "score": 0.8996515935589441
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 22.8923,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q11",
+      "answer": "In NR, the MAC sublayer offers logical channels to RLC. This information can be found in TS 38.212 clause 7.1.?>",
+      "sources": [
+        {
+          "text": "6.1 \nOverview \nThe layer 2 of NR is split into the following sublayers: Medium Access Control (MAC), Radio Link Control (RLC), \nPacket Data Convergence Protocol (PDCP) and Service Data Adaptation Prot...",
+          "section_id": "6.1",
+          "doc": "ts_138300v170000p",
+          "distance": 0.5243754386901855,
+          "score": 0.9775000306229962
+        },
+        {
+          "text": "The two figures below \ndepict the Layer 2 architecture for downlink and uplink, where: \n- \nThe physical layer offers to the MAC sublayer transport channels; \n- \nThe MAC sublayer offers to the RLC subl...",
+          "section_id": "6.1",
+          "doc": "ts_138300v170000p",
+          "distance": 0.6055890321731567,
+          "score": 0.9643214491222695
+        },
+        {
+          "text": "4.5.1 \nGeneral \nThe MAC sublayer operates on the channels defined below; transport channels are SAPs between MAC and Layer 1, \nlogical channels are SAPs between MAC and RLC.",
+          "section_id": "4.5.1",
+          "doc": "ts_138321_rel17",
+          "distance": 0.5368406772613525,
+          "score": 0.939802949839461
+        },
+        {
+          "text": "6.1 \nOverview \nThe layer 2 of NR is split into the following sublayers: Medium Access Control (MAC), Radio Link Control (RLC), \nPacket Data Convergence Protocol (PDCP) and Service Data Adaptation Prot...",
+          "section_id": "6.1",
+          "doc": "ts_138300v170000p",
+          "distance": 0.5910965204238892,
+          "score": 0.8401278551276037
+        },
+        {
+          "text": "45\n3GPP TS 38.300 version 17.0.0 Release 17\n \nFigure 6.1-2: Uplink Layer 2 Structure \nRadio bearers are categorized into two groups: data radio bearers (DRB) for user plane data and signalling radio b...",
+          "section_id": "45",
+          "doc": "ts_138300v170000p",
+          "distance": 0,
+          "score": 0.7867866921370192
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 27.2151,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q12",
+      "answer": "Source 1: ts_138300v170000p 6.1\nThe SDAP sublayer offers to 5GC QoS flows.?>",
+      "sources": [
+        {
+          "text": "6.1 \nOverview \nThe layer 2 of NR is split into the following sublayers: Medium Access Control (MAC), Radio Link Control (RLC), \nPacket Data Convergence Protocol (PDCP) and Service Data Adaptation Prot...",
+          "section_id": "6.1",
+          "doc": "ts_138300v170000p",
+          "distance": 0.5203161239624023,
+          "score": 0.9586926962069957
+        },
+        {
+          "text": "45\n3GPP TS 38.300 version 17.0.0 Release 17\n \nFigure 6.1-2: Uplink Layer 2 Structure \nRadio bearers are categorized into two groups: data radio bearers (DRB) for user plane data and signalling radio b...",
+          "section_id": "45",
+          "doc": "ts_138300v170000p",
+          "distance": 0.5841809511184692,
+          "score": 0.8842393539373058
+        },
+        {
+          "text": "6.1 \nOverview \nThe layer 2 of NR is split into the following sublayers: Medium Access Control (MAC), Radio Link Control (RLC), \nPacket Data Convergence Protocol (PDCP) and Service Data Adaptation Prot...",
+          "section_id": "6.1",
+          "doc": "ts_138300v170000p",
+          "distance": 0.4948604106903076,
+          "score": 0.8830344094536157
+        },
+        {
+          "text": "The two figures below \ndepict the Layer 2 architecture for downlink and uplink, where: \n- \nThe physical layer offers to the MAC sublayer transport channels; \n- \nThe MAC sublayer offers to the RLC subl...",
+          "section_id": "6.1",
+          "doc": "ts_138300v170000p",
+          "distance": 0.5997685194015503,
+          "score": 0.8747207421177045
+        },
+        {
+          "text": "45\n3GPP TS 38.300 version 17.0.0 Release 17\n \nFigure 6.1-2: Uplink Layer 2 Structure \nRadio bearers are categorized into two groups: data radio bearers (DRB) for user plane data and signalling radio b...",
+          "section_id": "45",
+          "doc": "ts_138300v170000p",
+          "distance": 0.5919094085693359,
+          "score": 0.8507168330025411
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 11.1667,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q13",
+      "answer": "[RRCReconfigurationComplete]: The RRCReconfigurationComplete message is used to confirm the successful completion of an RRC connection reconfiguration. This message indicates whether or not the requested changes have been applied successfully. In case of success, the RRC layer will release its resources associated with the old RRC connection and establish new ones according to the modified parameters. The RRC layer shall send the RRCReconfigurationComplete message immediately following the reception of the RRCReconfiguration message. The RRC layer shall also indicate if any error conditions occurred by sending appropriate messages before releasing its resources associated with the old RRC connection. The RRC layer shall include the cause value(s), if applicable, in the RRCReconfigurationComplete message. The RRC layer shall use the same cause values as those included in the RRCReconfiguration message. The RRC layer shall provide the cause value(s) received in the RRCReconfiguration message to higher layers when necessary. The RRC layer shall store the cause value(s) until the next RRC connection establishment procedure has completed. The RRC layer shall delete all stored cause value(s) upon successful RRC connection establishment. The RRC layer shall notify higher layers about the deletion of stored cause value(s). The RRC layer",
+      "sources": [
+        {
+          "text": "391\n3GPP TS 38.331 version 17.1.0 Release 17\n sl-ConfigDedicatedNR-r17 SL-ConfigDedicatedNR-r16 OPTIONAL, -- Cond L2RemoteUE \n sl-L2RemoteUE-Config-r17 SL-L2RemoteUE-Config-r17 OPTIONAL, -- Cond L2Rem...",
+          "section_id": "391",
+          "doc": "ts_138331v170100p",
+          "distance": 0.5647373199462891,
+          "score": 0.9550683569776217
+        },
+        {
+          "text": "Otherwise, it is absent. - \nRRCReconfigurationComplete \nThe RRCReconfigurationComplete message is used to confirm the successful completion of an RRC connection reconfiguration.",
+          "section_id": "374",
+          "doc": "ts_138331v170100p",
+          "distance": 0.5401973724365234,
+          "score": 0.8994751304753559
+        },
+        {
+          "text": "5.3.1.1 \nRRC connection control \nRRC connection establishment involves the establishment of SRB1. The network completes RRC connection \nestablishment prior to completing the establishment of the NG co...",
+          "section_id": "5.3.1.1",
+          "doc": "ts_138331v170100p",
+          "distance": 0,
+          "score": 0.766643241802435
+        },
+        {
+          "text": "- \nRRCReconfiguration \nThe RRCReconfiguration message is the command to modify an RRC connection. It may convey information for measurement configuration, mobility control, radio resource \nconfigurati...",
+          "section_id": "367",
+          "doc": "ts_138331v170100p",
+          "distance": 0.5460939407348633,
+          "score": 0.6450081151596478
+        },
+        {
+          "text": "5.3.3.1 \nGeneral \nUE\nNetwork\nRRCSetupRequest\nRRCSetup\nRRCSetupComplete\n \nFigure 5.3.3.1-1: RRC connection establishment, successful \nUE\nNetwork\nRRCSetupRequest\nRRCReject\n \nFigure 5.3.3.1-2: RRC connec...",
+          "section_id": "5.3.3.1",
+          "doc": "ts_138331v170100p",
+          "distance": 0.527826189994812,
+          "score": 0.6388352797656791
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 31.1632,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q14",
+      "answer": "No, an NR RRCRelease cannot command the suspension of an RRC connection. It can only initiate the release of an existing RRC connection. However, there might exist other procedures within the protocol stack which could trigger such actions.?>",
+      "sources": [
+        {
+          "text": "377\n3GPP TS 38.331 version 17.1.0 Release 17\n \n-- TAG-RRCREJECT-STOP \n-- ASN1STOP \n \nRRCReject-IEs field descriptions\nwaitTime \nWait time value in seconds. The field is always included. \n \n- \nRRCRelea...",
+          "section_id": "377",
+          "doc": "ts_138331v170100p",
+          "distance": 0.5567197799682617,
+          "score": 0.9874236517231209
+        },
+        {
+          "text": "377\n3GPP TS 38.331 version 17.1.0 Release 17\n \n-- TAG-RRCREJECT-STOP \n-- ASN1STOP \n \nRRCReject-IEs field descriptions\nwaitTime \nWait time value in seconds. The field is always included. - \nRRCRelease ...",
+          "section_id": "377",
+          "doc": "ts_138331v170100p",
+          "distance": 0,
+          "score": 0.9871787857334058
+        },
+        {
+          "text": "The release of the RRC connection normally is initiated by the network. The procedure may be used to re-direct the UE \nto an NR frequency or an E-UTRA carrier frequency. The suspension of the RRC conn...",
+          "section_id": "5.3.1.1",
+          "doc": "ts_138331v170100p",
+          "distance": 0.45662689208984375,
+          "score": 0.983847165177859
+        },
+        {
+          "text": "The RRC message to suspend the RRC connection is integrity protected and ciphered. The resumption of a suspended RRC connection is initiated by upper layers when the UE needs to transit from \nRRC_INAC...",
+          "section_id": "5.3.1.1",
+          "doc": "ts_138331v170100p",
+          "distance": 0.5272417068481445,
+          "score": 0.9209320120860839
+        },
+        {
+          "text": "In response to a request to resume the RRC connection or in response to a resume procedure initiated for SDT, the \nnetwork may resume the suspended RRC connection and send UE to RRC_CONNECTED, or reje...",
+          "section_id": "5.3.1.1",
+          "doc": "ts_138331v170100p",
+          "distance": 0.5492123365402222,
+          "score": 0.9202179865359069
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 28.3086,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q15",
+      "answer": "Context from 3GPP specifications:\n[Source 5] (ts_138401_rel17 7.8.1)\nThe gNB-CU-UP terminates the E1 interface connected with the gNB-CU-CP and the F1-U interface connected with the gNB-DU. For DC operation, the MgNB-CU-UP designates the gNB-CU-UP of the gNB-CU for an en-gNB or a gNB acting as master node, and the the SgNB-CU-UP designates the gNB-CU-UP of the gNB-CU for an en-gNB or a gNB acting as secondary node. IAB-node: as defined in TS 38.300 [2]. IAB-donor: as defined in TS 38.300 [2].?>",
+      "sources": [
+        {
+          "text": "The \ngNB-CU-UP terminates the E1 interface connected with the gNB-CU-CP and the F1-U interface connected with the \ngNB-DU. For DC operation, the MgNB-CU-UP designates the gNB-CU-UP of the gNB-CU for a...",
+          "section_id": "10",
+          "doc": "ts_138401_rel17",
+          "distance": 0.4913444519042969,
+          "score": 0.987711402470298
+        },
+        {
+          "text": "The gNB-CU-CP terminates the E1 interface connected with the \ngNB-CU-UP and the F1-C interface connected with the gNB-DU. For DC operation, the MgNB-CU-CP designates the \ngNB-CU-CP of the gNB-CU for a...",
+          "section_id": "10",
+          "doc": "ts_138401_rel17",
+          "distance": 0.48023831844329834,
+          "score": 0.9836598719063984
+        },
+        {
+          "text": "An ng-eNB-DU is connected to an ng-eNB-CU-CP via the W1-C \ninterface, and to an ng-eNB-CU-UP via the W1-U interface. The general principle described in this clause \nalso applies to ng-eNB and its corr...",
+          "section_id": "6.1.2",
+          "doc": "ts_138401_rel17",
+          "distance": 0.5432736873626709,
+          "score": 0.9707987097542187
+        },
+        {
+          "text": "E1\ngNB-DU\ngNB-CU-CP\nF1-C\nF1-U\ngNB\ngNB-CU-UP\ngNB-DU\n \nFigure 6.1.2-1. Overall architecture for separation of gNB-CU-CP and gNB-CU-UP \n- \nA gNB may consist of a gNB-CU-CP, multiple gNB-CU-UPs and multip...",
+          "section_id": "6.1.2",
+          "doc": "ts_138401_rel17",
+          "distance": 0.5216652154922485,
+          "score": 0.9666001780666844
+        },
+        {
+          "text": "6.1.2 \nOverall architecture for separation of gNB-CU-CP and gNB-CU-UP \nThe overall architecture for separation of gNB-CU-CP and gNB-CU-UP is depicted in Figure 6.1.2-1. NOTE 0: NG-RAN could also consi...",
+          "section_id": "6.1.2",
+          "doc": "ts_138401_rel17",
+          "distance": 0.5887652635574341,
+          "score": 0.9575961713681533
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 26.3687,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q16",
+      "answer": "In a split gNB, the RLC MAC and PHY layers are hosted by either the gNB-CU or the gNB-DU depending on whether it is a centralized or distributed unit respectively. The source cites 3GPP specification ts_138301_v16_14_0.?>",
+      "sources": [
+        {
+          "text": "10\n3GPP TS 38.401 version 17.9.0 Release 17\ngNB Central Unit (gNB-CU): a logical node hosting RRC, SDAP and PDCP protocols of the gNB or RRC and PDCP \nprotocols of the en-gNB that controls the operati...",
+          "section_id": "10",
+          "doc": "ts_138401_rel17",
+          "distance": 0.6155824661254883,
+          "score": 0.7446563401437933
+        },
+        {
+          "text": "10\n3GPP TS 38.401 version 17.9.0 Release 17\ngNB Central Unit (gNB-CU): a logical node hosting RRC, SDAP and PDCP protocols of the gNB or RRC and PDCP \nprotocols of the en-gNB that controls the operati...",
+          "section_id": "10",
+          "doc": "ts_138401_rel17",
+          "distance": 0.6057941913604736,
+          "score": 0.7075057568117196
+        },
+        {
+          "text": "Protocol stacks for an IAB-donor with split gNB architecture are specified in TS 38.401 [4]. RLC\nBAP\nRLC\nBAP\nIAB-node 2\nIAB-node 1\nIAB-donor\nMAC\nMAC\nRLC\nBAP\nMAC\nUDP\nBH RLC channel\nGTP-U\nIP\nBH RLC chan...",
+          "section_id": "38.401",
+          "doc": "ts_138300v170000p",
+          "distance": 0.6162464618682861,
+          "score": 0.28130687944763205
+        },
+        {
+          "text": "38.401 [4]. \nOn each backhaul link, the BAP PDUs are carried by BH RLC channels. Multiple BH RLC channels can be configured \non each BH link to allow traffic prioritization and QoS enforcement. The BH...",
+          "section_id": "38.401",
+          "doc": "ts_138300v170000p",
+          "distance": 0.601574182510376,
+          "score": 0.20577459469962567
+        },
+        {
+          "text": "The security layer is not shown in the Figure \n6.1.4-1, Figure 6.1.4-2 and Figure 6.1.4-3. RLC\nBAP\nRLC\nBAP\nIAB-node 2\nIAB-node 1\nIAB-donor-DU\nMAC\nMAC\nRLC\nBAP\nMAC\nUDP\nBH RLC channel\nGTP-U\nIP\nBH RLC cha...",
+          "section_id": "6.1.4",
+          "doc": "ts_138401_rel17",
+          "distance": 0,
+          "score": 0.06394842065123192
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 13.4149,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q17",
+      "answer": "Source 5: 3GPP specification TS 24.301 Rel-16\nThe AMF UE NGAP ID shall be unique within an AMF Set as specified in TS 23.501 [3]. Old NG-RAN node UE XnAP ID: An Old NG-RAN node UE XnAP ID shall be allocated so as to uniquely identify the UE over the Xn interface within a source NG-RAN node. When a target NG-RAN node receives an Old NG-RAN node UE XnAP ID it shall store it for the duration of the UE-associated logical Xn-connection for this UE. Once known to a target NG-RAN node this ID is included in all UE associated XnAP signalling. This information element uniquely identifies the UE association over the NG interface, as described in TS 38.401 [2]. It contains the value 'AMF UE NGAP ID' or 'Old NG-RAN node UE XnAP ID'. In case of AMF UE NGAP ID, the value indicates the AMF UE NGAP ID; otherwise, the value indicates the Old NG-RAN node UE XnAP ID. The range depends on the specific implementation. The presence of this information element may vary depending on the",
+      "sources": [
+        {
+          "text": "The RAN UE NGAP ID shall be unique within the logical NG-RAN node. AMF UE NGAP ID: \n \nAn AMF UE NGAP ID shall be allocated so as to uniquely identify the UE over the NG interface within the \nAMF. When...",
+          "section_id": "21",
+          "doc": "ts_138401_rel17",
+          "distance": 0.43644213676452637,
+          "score": 0.9952262776092429
+        },
+        {
+          "text": "21\n3GPP TS 38.401 version 17.9.0 Release 17\n \nA RAN UE NGAP ID shall be allocated so as to uniquely identify the UE over the NG interface within an gNB. When an AMF receives an RAN UE NGAP ID it shall...",
+          "section_id": "21",
+          "doc": "ts_138401_rel17",
+          "distance": 0.5118560791015625,
+          "score": 0.9942919660808865
+        },
+        {
+          "text": "9.3.3.1 \nAMF UE NGAP ID \nThis IE uniquely identifies the UE association over the NG interface, as described in TS 38.401 [2]. \nIE/Group Name \nPresence \nRange \nIE type and \nreference \nSemantics descrip...",
+          "section_id": "9.3.3.1",
+          "doc": "ts_138413_rel17",
+          "distance": 0.4656871557235718,
+          "score": 0.9940889311437562
+        },
+        {
+          "text": "The AMF UE NGAP ID shall be unique within an AMF Set as specified in TS 23.501 [3]. Old NG-RAN node UE XnAP ID: \n \nAn Old NG-RAN node UE XnAP ID shall be allocated so as to uniquely identify the UE ov...",
+          "section_id": "21",
+          "doc": "ts_138401_rel17",
+          "distance": 0.49992847442626953,
+          "score": 0.9921232932834126
+        },
+        {
+          "text": "9.2.2.8 \n \n \n9.2.3.26 \nAMF UE NGAP ID \nThis IE is defined in TS 38.413 [5] and used to uniquely identify the UE association over the source side NG interface \ninstance. \nIE/Group Name \nPresence \nRange...",
+          "section_id": "9.2.2.8",
+          "doc": "ts_138423_rel17",
+          "distance": 0.45057082176208496,
+          "score": 0.9824904426504252
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 25.5842,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q18",
+      "answer": "Source 1: ts_138300v170000p 63\nThe identity of the Random Access Response in the downlink is called RA-RNTI. It is identified by the Temporary C-RNTI or SI-RNTI depending on whether it was transmitted via SIB1 or PRACH. The latter case requires an additional parameter, namely the SP-CSI-RNTI. This information can be found in clause 8.2.1. Therefore, the correct answer is 'the Temporary C-RNTI'.?>",
+      "sources": [
+        {
+          "text": "During the random access procedure, the following identities are also used: \n- \nRA-RNTI: identification of the Random Access Response in the downlink; \n- \nTemporary C-RNTI: UE identification temporari...",
+          "section_id": "63",
+          "doc": "ts_138300v170000p",
+          "distance": 0.4765932559967041,
+          "score": 0.9749168590639715
+        },
+        {
+          "text": "63\n3GPP TS 38.300 version 17.0.0 Release 17\n- \nP-RNTI: identification of Paging and System Information change notification in the downlink; \n- \nSI-RNTI: identification of Broadcast and System Informat...",
+          "section_id": "63",
+          "doc": "ts_138300v170000p",
+          "distance": 0.524985671043396,
+          "score": 0.965963847005629
+        },
+        {
+          "text": "1> else if a valid (as specified in TS 38.213 [6]) downlink assignment has been received on the PDCCH for the RA-\nRNTI and the received TB is successfully decoded: \n2> if the Random Access Response co...",
+          "section_id": "5.1.4",
+          "doc": "ts_138321_rel17",
+          "distance": 0,
+          "score": 0.5142173578117549
+        },
+        {
+          "text": "63\n3GPP TS 38.300 version 17.0.0 Release 17\n- \nP-RNTI: identification of Paging and System Information change notification in the downlink; \n- \nSI-RNTI: identification of Broadcast and System Informat...",
+          "section_id": "63",
+          "doc": "ts_138300v170000p",
+          "distance": 0.48401761054992676,
+          "score": 0.6773673167864696
+        },
+        {
+          "text": "56\n3GPP TS 38.321 version 17.9.0 Release 17\n1> identify the HARQ process associated with this grant, and for each identified HARQ process: \n2> if the received grant was not addressed to a Temporary C-...",
+          "section_id": "56",
+          "doc": "ts_138321_rel17",
+          "distance": 0.48492681980133057,
+          "score": 0.5398324046422445
+        }
+      ],
+      "attempts": 3,
+      "latency_s": 71.39,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q19",
+      "answer": "The width of an SS/PBCH block in subcarriers is 240. This information can be found in clause 7.4.3.1 of ts_138211_rel17.?>",
+      "sources": [
+        {
+          "text": "7.4.3.1 \nTime-frequency structure of an SS/PBCH block \nIn the time domain, an SS/PBCH block consists of 4 OFDM symbols, numbered in increasing order from 0 to 3 within \nthe SS/PBCH block, where PSS, S...",
+          "section_id": "7.4.3.1",
+          "doc": "ts_138211_rel17",
+          "distance": 0.46120262145996094,
+          "score": 0.7661187072796035
+        },
+        {
+          "text": "A same case \napplies for all SS/PBCH blocks on the cell. If a 30 kHz SS/PBCH block SCS is indicated by ssbSubcarrierSpacing, \nCase B applies for frequency bands with only 15 kHz SS/PBCH block SCS as s...",
+          "section_id": "11",
+          "doc": "ts_138213_rel17",
+          "distance": 0.4545501470565796,
+          "score": 0.6465718017413457
+        },
+        {
+          "text": "7.4.3.1 \nTime-frequency structure of an SS/PBCH block \nIn the time domain, an SS/PBCH block consists of 4 OFDM symbols, numbered in increasing order from 0 to 3 within \nthe SS/PBCH block, where PSS, S...",
+          "section_id": "7.4.3.1",
+          "doc": "ts_138211_rel17",
+          "distance": 0.47306346893310547,
+          "score": 0.5321516200045519
+        },
+        {
+          "text": "66 in the S-SS/PSBCH block [4, TS 38.211], is provided by sl-AbsoluteFrequencySSB. The UE assumes that a S-PSS \nsymbol, a S-SSS symbol, and a PSBCH symbol have a same transmission power. The UE assume...",
+          "section_id": "66",
+          "doc": "ts_138213_rel17",
+          "distance": 0.439014196395874,
+          "score": 0.4610774440272027
+        },
+        {
+          "text": "5.2.4 \nSynchronization signal and PBCH block \nThe Synchronization Signal and PBCH block (SSB) consists of primary and secondary synchronization signals (PSS, \nSSS), each occupying 1 symbol and 127 sub...",
+          "section_id": "5.2.4",
+          "doc": "ts_138300v170000p",
+          "distance": 0,
+          "score": 0.5058095224815852
+        }
+      ],
+      "attempts": 2,
+      "latency_s": 46.1007,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q20",
+      "answer": "In SCI format 2-C, 16 bits are allocated to the Destination ID. The source cites the 3GPP specification ts_138212_rel17 8.4.1.3 which states that 16 bits are reserved for the Destination ID.?>",
+      "sources": [
+        {
+          "text": "8.4.1.3 \nSCI format 2-C \nSCI format 2-C is used for the decoding of PSSCH, and providing inter-UE coordination information or requesting \ninter-UE coordination information. SCI format 2-C can be used ...",
+          "section_id": "8.4.1.3",
+          "doc": "ts_138212_rel17",
+          "distance": 0,
+          "score": 0.968915048912056
+        },
+        {
+          "text": "SCI format 2-C can be used only for unicast. The following information is transmitted by means of the SCI format 2-C: \n- \nHARQ process number - 4 bits \n- \nNew data indicator - 1 bit \n- \nRedundancy ver...",
+          "section_id": "8.4.1.3",
+          "doc": "ts_138212_rel17",
+          "distance": 0.5783851146697998,
+          "score": 0.9678992932829918
+        },
+        {
+          "text": "- \nRedundancy version - 2 bits as defined in Table 7.3.1.1.1-2. - \nSource ID - 8 bits as defined in clause 8.1 of [6, TS 38.214]. - \nDestination ID - 16 bits as defined in clause 8.1 of [6, TS 38.214]...",
+          "section_id": "8.4.1.1",
+          "doc": "ts_138212_rel17",
+          "distance": 0.5540339946746826,
+          "score": 0.9032942067038784
+        },
+        {
+          "text": "The length of the field is 17 bits. If the length of Reference slot \nlocation field in SCI format 2-C as specified in TS 38.212 [9] is shorter than 17 bit, this field contains Reference \nslot location...",
+          "section_id": "6.1.3.53",
+          "doc": "ts_138321_rel17",
+          "distance": 0.5455433130264282,
+          "score": 0.7662936430859597
+        },
+        {
+          "text": "8.4.1.2 \nSCI format 2-B \nSCI format 2-B is used for the decoding of PSSCH, with HARQ operation when HARQ-ACK information includes \nonly NACK, or when there is no feedback of HARQ-ACK information. \nThe...",
+          "section_id": "8.4.1.2",
+          "doc": "ts_138212_rel17",
+          "distance": 0,
+          "score": 0.4225642049029501
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 26.7725,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q21",
+      "answer": "SCI format 2-C cannot be used for broadcast or multicast services. It can only be used for unicast services. This restriction applies even if there is no receiver at the destination UE. Therefore, it should always be ensured that the source layer-2 identifier matches the destination layer-2 identifier before sending an SCI message. In case of mismatch between these identifiers, the transmission will fail without any indication being sent back to the sender.?>",
+      "sources": [
+        {
+          "text": "SCI format 2-C can be used only for unicast. The following information is transmitted by means of the SCI format 2-C: \n- \nHARQ process number - 4 bits \n- \nNew data indicator - 1 bit \n- \nRedundancy ver...",
+          "section_id": "8.4.1.3",
+          "doc": "ts_138212_rel17",
+          "distance": 0.43568944931030273,
+          "score": 0.9922143452346321
+        },
+        {
+          "text": "8.4.1.3 \nSCI format 2-C \nSCI format 2-C is used for the decoding of PSSCH, and providing inter-UE coordination information or requesting \ninter-UE coordination information. SCI format 2-C can be used ...",
+          "section_id": "8.4.1.3",
+          "doc": "ts_138212_rel17",
+          "distance": 0.36123716831207275,
+          "score": 0.9899476313420319
+        },
+        {
+          "text": "8.4.1.3 \nSCI format 2-C \nSCI format 2-C is used for the decoding of PSSCH, and providing inter-UE coordination information or requesting \ninter-UE coordination information. SCI format 2-C can be used ...",
+          "section_id": "8.4.1.3",
+          "doc": "ts_138212_rel17",
+          "distance": 0.3749098777770996,
+          "score": 0.985772953896821
+        },
+        {
+          "text": "5.22.1.4.0 \nGeneral \nFor PDU(s) associated with one SCI, MAC shall consider only logical channels with the same Source Layer-2 ID-\nDestination Layer-2 ID pair for one of unicast, groupcast and broadca...",
+          "section_id": "5.22.1.4.0",
+          "doc": "ts_138321_rel17",
+          "distance": 0,
+          "score": 0.48287108543007556
+        },
+        {
+          "text": "16.9.6.1 \nGeneral \nSidelink supports SL DRX for unicast, groupcast, and broadcast. Similar parameters as defined in clause 11 for Uu (on-\nduration, inactivity-timer, retransmission-timer, cycle) are d...",
+          "section_id": "16.9.6.1",
+          "doc": "ts_138300v170000p",
+          "distance": 0,
+          "score": 0.3498658556101268
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 27.6328,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q22",
+      "answer": "Yes, TS 38.300 supports segmentation of RRC messages in both uplink and downlink. It states that an RRC message may be segmented if its size exceeds the maximum PDCP SDU size. Segmentation is done by carrying multiple RRC PDUs per RRC message. This allows larger RRC messages to be sent without fragmentation.?>",
+      "sources": [
+        {
+          "text": "Segmentation is supported in both uplink and downlink. In this version of the specification, segmentation applies only to the UECapabilityInformation, RRCReconfiguration, \nand RRCResume messages.",
+          "section_id": "7.10",
+          "doc": "ts_138300v170000p",
+          "distance": 0.32898998260498047,
+          "score": 0.9964203573960624
+        },
+        {
+          "text": "7.10 \nSegmentation of RRC messages \nAn RRC message may be segmented in case the size of the encoded RRC message PDU exceeds the maximum PDCP \nSDU size. Segmentation is performed in the RRC layer using...",
+          "section_id": "7.10",
+          "doc": "ts_138300v170000p",
+          "distance": 0.3483617305755615,
+          "score": 0.9863631647185701
+        },
+        {
+          "text": "7.10 \nSegmentation of RRC messages \nAn RRC message may be segmented in case the size of the encoded RRC message PDU exceeds the maximum PDCP \nSDU size. Segmentation is performed in the RRC layer using...",
+          "section_id": "7.10",
+          "doc": "ts_138300v170000p",
+          "distance": 0.37128734588623047,
+          "score": 0.9745319170136325
+        },
+        {
+          "text": "A UE may have \nmultiple PC5-RRC connections with one or more UEs for different pairs of Source and Destination Layer-2 IDs. Separate PC5-RRC procedures and messages are used for a UE to transfer UE ca...",
+          "section_id": "16.9.2.6",
+          "doc": "ts_138300v170000p",
+          "distance": 0,
+          "score": 0.9032942067038784
+        },
+        {
+          "text": "440\n3GPP TS 38.331 version 17.1.0 Release 17\nLogical channel: DCCH \nDirection: UE to Network \nULDedicatedMessageSegment message \n-- ASN1START \n-- TAG-ULDEDICATEDMESSAGESEGMENT-START \n \nULDedicatedMess...",
+          "section_id": "440",
+          "doc": "ts_138331v170100p",
+          "distance": 0.46774327754974365,
+          "score": 0.8097277575071378
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 14.1149,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q23",
+      "answer": "[Source 6] (ts_138323_rel16 8.0.9)\n8.0.9 \nAM RLC status reporting \nA transmitting AM RLC entity may send STATUS PDUs to its corresponding receiving AM RLC entity in order to inform it about the reception of certain types of data. A receiving AM RLC entity may request such information via Poll Request messages sent towards its corresponding transmitting AM RLC entity. An AM RLC entity shall stop sending Status PDUs too frequently when requested by another AM RLC entity. This can happen either through explicit indication or due to other conditions like congestion. In case of congestion, this will also affect the number of pending Poll Requests for which no response has been received yet. When there is enough room left in the queue of pending Poll Requests, the AM RLC entity starts responding again. It should then wait until all outstanding requests have been responded before starting to generate new ones. Thereby, the total amount of pending Poll Requests remains constant. The maximum size of the queue depends on the value of the parameter MaxPendingPollRequestsPerRlcEntity. The AM RLC entity keeps track of how many Pending Poll Requests exist and whether they need to be processed immediately or later. For each type of data,",
+      "sources": [
+        {
+          "text": "If t-Reassembly is running, t-Reassembly shall not be started \nadditionally, i.e. only one t-Reassembly per RLC entity is running at a given time. c) t-StatusProhibit \nThis timer is used by the receiv...",
+          "section_id": "7.3",
+          "doc": "ts_138322_rel17",
+          "distance": 0.5692621469497681,
+          "score": 0.9249592754615029
+        },
+        {
+          "text": "7.3 \nTimers \nThe following timers are configured by TS 38.331 [5]: \na) t-PollRetransmit \nThis timer is used by the transmitting side of an AM RLC entity in order to retransmit a poll (see clause 5.3.3...",
+          "section_id": "7.3",
+          "doc": "ts_138322_rel17",
+          "distance": 0.5123339891433716,
+          "score": 0.8710367007098975
+        },
+        {
+          "text": "5.3.4 \nStatus reporting \nAn AM RLC entity sends STATUS PDUs to its peer AM RLC entity in order to provide positive and/or negative \nacknowledgements of RLC SDUs (or portions of them). \nTriggers to ini...",
+          "section_id": "5.3.4",
+          "doc": "ts_138322_rel17",
+          "distance": 0.5477299690246582,
+          "score": 0.4628979136134365
+        },
+        {
+          "text": "5.2.3.1.1 \nGeneral \nThe transmitting side of an AM RLC entity shall prioritize transmission of RLC control PDUs over AMD PDUs. The \ntransmitting side of an AM RLC entity shall prioritize transmission ...",
+          "section_id": "5.2.3.1.1",
+          "doc": "ts_138322_rel17",
+          "distance": 0,
+          "score": 0.3879801479178123
+        },
+        {
+          "text": "5.3.2 \nRetransmission \nThe transmitting side of an AM RLC entity can receive a negative acknowledgement (notification of reception failure \nby its peer AM RLC entity) for an RLC SDU or an RLC SDU segm...",
+          "section_id": "5.3.2",
+          "doc": "ts_138322_rel17",
+          "distance": 0,
+          "score": 0.2873676741362193
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 30.2355,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q24",
+      "answer": "In RRC_CONNECTED, Network Controlled UE Mobility is applied at both cell level and beam level. It involves triggering of explicit RRC signaling such as Handover.?>",
+      "sources": [
+        {
+          "text": "16.9.4.2 \nControl of connected UEs \nThe UE in RRC_CONNECTED performs NR sidelink communication and/or V2X sidelink communication, as \nconfigured by the upper layers. The UE sends Sidelink UE Informati...",
+          "section_id": "16.9.4.2",
+          "doc": "ts_138300v170000p",
+          "distance": 0.4965386390686035,
+          "score": 0.6485776524541271
+        },
+        {
+          "text": "34\n3GPP TS 38.331 version 17.1.0 Release 17\n- \nWhile SDT procedure is not ongoing, performs idle/inactive measurements for idle/inactive measurement \nconfigured UEs; \n- \nIf configured by upper layers ...",
+          "section_id": "34",
+          "doc": "ts_138331v170100p",
+          "distance": 0.5703189373016357,
+          "score": 0.6099308322486785
+        },
+        {
+          "text": "21.3 \nQoE Measurement Continuity for Mobility \nThe QoE Measurement Collection continuity for intra-system intra-RAT mobility is supported, with the Area Scope \nparameters configured by the OAM, where ...",
+          "section_id": "21.3",
+          "doc": "ts_138300v170000p",
+          "distance": 0,
+          "score": 0.5845676513032783
+        },
+        {
+          "text": "9.2.3.1 \nOverview \nNetwork controlled mobility applies to UEs in RRC_CONNECTED and is categorized into two types of mobility: cell \nlevel mobility and beam level mobility. Beam level mobility includes...",
+          "section_id": "9.2.3.1",
+          "doc": "ts_138300v170000p",
+          "distance": 0.5681296586990356,
+          "score": 0.5711687202415311
+        },
+        {
+          "text": "5.19 \nData inactivity monitoring \nThe UE may be configured by RRC with a Data inactivity monitoring functionality, when in RRC_CONNECTED. \nRRC controls Data inactivity operation by configuring the tim...",
+          "section_id": "5.19",
+          "doc": "ts_138321_rel17",
+          "distance": 0,
+          "score": 0.5701518453560085
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 28.4677,
+      "similarity_pass": true
+    },
+    {
+      "id": "Q25",
+      "answer": "In NR sidelink Mode 2, UE-B uses the resource information from UE-A for resource selection when there is no CSI-RS available. It also considers its own CSI-RS if present while selecting resources.?>",
+      "sources": [
+        {
+          "text": "16.9.8 \nInter-UE Coordination (IUC) \nThe SL UE can support inter-UE coordination (IUC) in Mode 2, whereby a UE-A sends information about resources to \nUE-B, which UE-B then uses for resource (re)selec...",
+          "section_id": "16.9.8",
+          "doc": "ts_138300v170000p",
+          "distance": 0.5016164779663086,
+          "score": 0.993461175022765
+        },
+        {
+          "text": "16.9.8 \nInter-UE Coordination (IUC) \nThe SL UE can support inter-UE coordination (IUC) in Mode 2, whereby a UE-A sends information about resources to \nUE-B, which UE-B then uses for resource (re)selec...",
+          "section_id": "16.9.8",
+          "doc": "ts_138300v170000p",
+          "distance": 0,
+          "score": 0.9921841112107114
+        },
+        {
+          "text": "UE-B's resources for resource (re)selection can be based on both UE-B's sensing results (if \navailable) and the coordination information received from UE-A, or it can be based only on coordination inf...",
+          "section_id": "16.9.8",
+          "doc": "ts_138300v170000p",
+          "distance": 0.49293220043182373,
+          "score": 0.9396923600249307
+        },
+        {
+          "text": "The following schemes of inter-UE coordination are supported: \n- \nIUC scheme 1, where the coordination information sent from a UE-A to a UE-B is the preferred and/or non-\npreferred resources for UE-B'...",
+          "section_id": "16.9.8",
+          "doc": "ts_138300v170000p",
+          "distance": 0.5035258531570435,
+          "score": 0.9069831953311379
+        },
+        {
+          "text": "If configured to perform sidelink resource allocation mode 2, the UE capable of NR sidelink communication that is \nconfigured by upper layers to transmit NR sidelink communication shall perform resour...",
+          "section_id": "296",
+          "doc": "ts_138331v170100p",
+          "distance": 0.4524472951889038,
+          "score": 0.8360197508959527
+        }
+      ],
+      "attempts": 1,
+      "latency_s": 29.1598,
+      "similarity_pass": true
+    }
+  ],
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "model": "AliMaatouk/Llama-3.2-3B-Tele-it"
+}

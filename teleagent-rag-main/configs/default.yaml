@@ -1,11 +1,14 @@
 # TeleAgent-RAG Default Configuration
 
 models:
+  # Legacy model presets. TeleAgentRAG uses lightweight for generation
+  # and the top-level verification settings for BGE similarity or CPU NLI.
   generation:
     name: "AliMaatouk/LLama-3-8B-Tele-it"
     params: "8B"
     device: "auto"
     quantization: "int8"
+  # GenerationAgent selects CUDA with NF4 when available, otherwise CPU.
   lightweight:
     name: "AliMaatouk/Llama-3.2-3B-Tele-it"
     params: "3B"
@@ -39,8 +42,8 @@ retrieval:
   top_k_rerank: 5
   similarity_threshold: 0.65
   index_type: "Flat"
-  # Adaptive RAG: if the top reranker relevance (0..1) is below this, the
-  # question is treated as out-of-KB-scope (KB = TS 38.331 / TS 38.300).
+  # Below this reranker score, try one wider search before the first draft.
+  # Weak evidence can still reach generation after that retry.
   relevance_gate: 0.50
 
 verification:

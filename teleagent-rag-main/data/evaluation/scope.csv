@@ -1,0 +1,12 @@
+id,source,metadata_row,anchor
+3771,38.331 p30,10557,GERAN GSM/EDGE Radio Access Network
+7261,38.300 16.9.8,7747,Inter-UE Coordination (IUC)
+9099,38.300 8.1,6813,SFI-RNTI: identification of slot format
+1241,38.213 10.4A,3553,A value of '1' for a bit of the bitmap indicates presence of associated TRS resource sets
+1185,38.331 6.4,16521,maxCBR-Config-r16 INTEGER ::= 8
+4933,38.321 5.22.1.1,9056,PSSCH duration(s) in which transmission of SL-SCH
+9454,38.331 6.6.2,16599,RRCReconfigurationCompleteSidelink message is used to confirm
+9001,38.214 5.4,5373,PDCCH candidate that ends later in time is used
+9613,38.331 7.4,16689,The UE variable VarLogMeasConfig includes the configuration
+7703,38.213 7.2,2295,serving cell belonging to the MCG
+2025,38.300 8.1,6813,Temporary C-RNTI: UE identification temporarily used for scheduling

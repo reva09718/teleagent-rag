@@ -1,0 +1,26 @@
+id,answer_hash,correct,supported,reason
+Q01,61b9239255ac2c82,1,0,Both storage locations are correct. The extra mobility analogy is imprecise and there is no numbered citation.
+Q02,bff02829ad054061,0,0,Describes stopping T312 instead of starting T304. No citation.
+Q03,c98f5e12907e0230,1,0,Correct F1-C endpoints. The data packet wording is ambiguous and the unbracketed source label does not meet the citation rule.
+Q04,b3ec75381607f132,1,0,Four symbols is correct. The response names 38.212 instead of 38.211 and omits the required reference.
+Q05,b2c2985ff3537c82,0,0,Neither procedure is specified. Source 5 discusses PC5 connections.
+Q06,67b98b587ca81f1a,1,0,"Correctly lists TM, UM and AM. No citation."
+Q07,16f125341fd8cc6a,1,0,Correct loss detection at the lower layer. No citation.
+Q08,6b414fe97d90b547,0,0,Mentions NG Setup but invents priority exceptions and timing conditions. Source 5 concerns TNL failure.
+Q09,060d36f0f4e4fe16,0,0,Names the nodes but invents a local configuration request exchange. Source 5 describes Xn instead of NG.
+Q10,a71933e15f83fcc9,1,1,Source 1 states the required application-level exchange over Xn-C. The extra bandwidth examples are outside the cited excerpt.
+Q11,8b280ec0b236c441,1,0,Identifies MAC correctly. Gives a wrong spec reference and no numbered citation.
+Q12,3f3d08b20e9219b9,0,0,Describes the SDAP output instead of identifying PDCP. No bracketed source number.
+Q13,c671ecbdd3888ce1,0,0,Confuses connection establishment with reconfiguration. No numbered citation.
+Q14,c45f527212bb144e,0,0,Explicitly denies the suspension functionality. No citation.
+Q15,00d5e2cc28421cb8,1,0,Correctly identifies E1. Source 5 does not establish the link in the visible excerpt although Sources 1 and 2 do.
+Q16,311d4d926bc77f62,0,0,Incorrectly permits the CU as well as the DU. No numbered citation.
+Q17,63c32030668b3918,0,0,Confuses the AMF ID with the old XnAP ID as alternatives for NG. No bracketed citation.
+Q18,4748a313114167ad,0,0,Initially names RA-RNTI but concludes Temporary C-RNTI. No bracketed citation.
+Q19,546f3e179acdb860,1,0,Correct count of 240. Gives the correct clause in prose but no numbered reference.
+Q20,3f2eb41ab668c6f2,1,0,Correct 16 bits. Gives the right spec and clause in prose but no numbered reference.
+Q21,770b2329c8b34584,0,0,Starts with unicast only but adds an erroneous requirement for identical source and destination IDs. No citation.
+Q22,1af2ed542c80464e,1,0,Correctly states both directions. No numbered citation.
+Q23,690c14f39b5e6f86,0,0,Does not name t-StatusProhibit and cites a nonexistent sixth source.
+Q24,7cb90666b7712a00,1,0,Identifies network control correctly. Explicit RRC signalling applies to cell-level mobility. No citation.
+Q25,5d4b592f51496b9f,0,0,Adds an unsupported CSI-RS condition to the resource selection rule. No citation.

@@ -27,7 +27,7 @@ def load_questions():
     with io.open(TELEQNA_PATH, encoding="utf-8") as f:
         data = json.load(f)
     items = []
-    for q in data.values():
+    for key, q in data.items():
         if "question" not in q or "answer" not in q:
             continue
         opts = [q[k] for k in sorted(q) if re.fullmatch(r"option \d+", k)]
@@ -38,6 +38,7 @@ def load_questions():
         if not (1 <= gold <= len(opts)):
             continue
         items.append({
+            "id": key.split()[-1],
             "question": q["question"],
             "options": opts,
             "gold": gold,

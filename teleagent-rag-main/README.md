@@ -192,43 +192,47 @@ windows remain unmeasured here.
 
 ## Architecture
 
-For ordinary questions, a top reranker score below 0.50 triggers one broader search. The generator may still receive weak evidence. A targeted follow-up shares the same extra search. Exact glossary hits bypass generation.
+### LangGraph workflow
 
-NLI mode loads its pretrained verifier on CPU. The weights are
-downloaded on first use when absent from the local cache. Set
-`verification.nli_model` to a local model directory for an offline setup.
+The [orchestrator](src/teleagent_rag/orchestrator.py) compiles one graph for
+`query()` and `detect_anomaly()`. Both paths share the same 4-bit Tele-Llama
+generator and verification agent.
 
+```mermaid
+flowchart TD
+    START([Start])
+    query["Query Agent<br/>Identify intent and expand terms"]
+    retrieval["Retrieval Agent<br/>Hybrid search and reranking"]
+    plan_follow_up{"Plan follow-up<br/>Is a fact missing?"}
+    anomaly["Anomaly Agent<br/>Match alarms and gather evidence"]
+    generation["Generation Agent<br/>Draft answer or diagnosis"]
+    verification{"Verification Agent<br/>Check claims against evidence"}
+    END([Finish])
+
+    START -->|Question| query
+    START -->|Alarm or KPI| anomaly
+    query --> retrieval
+    retrieval -->|Exact glossary match| END
+    retrieval -->|Weak score, widen once| retrieval
+    retrieval -->|Multi-part or troubleshooting| plan_follow_up
+    plan_follow_up -->|New search query| retrieval
+    plan_follow_up -->|No useful follow-up| generation
+    retrieval -->|Direct answer or retry complete| generation
+    anomaly -->|Diagnostic prompt| generation
+    generation --> verification
+    verification -->|Need more evidence| retrieval
+    verification -->|Revise with current evidence| generation
+    verification -->|Passed, draft limit or diagnostic| END
 ```
-User Query
-    │
-    ▼
-┌─────────────┐
-│  Query Agent │  Intent detection and terminology expansion
-└──────┬──────┘
-       ▼
-┌──────────────────┐
-│ Retrieval Agent  │  BGE/FAISS + BM25 → RRF → 15+5 shortlist → BGE reranker
-└──────┬───────────┘
-       ▼
-┌──────────────────┐
-│ Generation Agent │  Llama-3.2-3B-Tele-it (4-bit) + intent-specific prompts + source citation
-└──────┬───────────┘
-       ▼
-┌──────────────────┐
-│ Verification     │  BGE similarity by default, with optional CPU NLI
-│ Agent            │  Claim-level support, contradiction, or missing evidence
-└──────┬───────────┘
-       │
-       ├── PASS → Return answer + sources + confidence
-       │
-       └── FAIL → Revise from the cited evidence or retrieve for missing evidence
-                  (up to 3 drafts, then return verified findings and gaps)
 
-┌──────────────────┐
-│ Anomaly Agent    │  O-RAN alarm matching (24-pattern KB) + KPI-to-text bridge
-│ (separate mode)  │  SpotLight real KPI data → semantic matching → structured RCA
-└──────────────────┘
-```
+- **Retrieval** combines BGE/FAISS and BM25 with reciprocal rank fusion. A confident router can reserve five of 20 reranker slots after the first 15. An exact glossary match skips generation and verification.
+- **Before the first draft**, a reranker score below 0.50 triggers a broader search. This takes priority over the optional LLM follow-up. They share one extra search, after which generation proceeds even if evidence remains weak.
+- **Verification** uses BGE similarity by default. Normal questions allow up to three drafts. Retries skip planning. Alarm and KPI diagnoses get one verification pass.
+- **After the graph finishes**, the orchestrator saves one conversation turn and returns the answer, sources and verification status.
+
+Optional NLI verification runs on CPU. Set `verification.mode` to `nli` and point
+`verification.nli_model` to a local model directory for offline use. Otherwise,
+the verifier downloads missing weights on first use.
 
 Detailed architecture: [docs/architecture.md](docs/architecture.md)
 
